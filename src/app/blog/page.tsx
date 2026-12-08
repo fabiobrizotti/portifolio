@@ -6,15 +6,12 @@ export const metadata = {
   title: "Blog | Fabio Brizotti",
   description:
     "Notas de engenharia sobre inteligência artificial, automação no WhatsApp, n8n e IA aplicada: arquitetura, automações e atendimento inteligente.",
-  keywords: [
-    "blog engenharia de software",
-    "inteligência artificial",
-    "automação WhatsApp",
-    "n8n",
-    "IA aplicada",
-    "atendimento automatizado",
-  ],
-  alternates: { canonical: "https://fabiobrizotti.com.br/blog" },
+  alternates: {
+    canonical: "https://fabiobrizotti.com.br/blog",
+    types: {
+      "application/rss+xml": "https://fabiobrizotti.com.br/feed.xml",
+    },
+  },
   openGraph: {
     type: "website",
     locale: "pt_BR",
@@ -23,6 +20,21 @@ export const metadata = {
     description:
       "Notas de engenharia sobre inteligência artificial, automação no WhatsApp, n8n e IA aplicada.",
     siteName: "Fabio Brizotti",
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Blog de Fabio Brizotti",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Blog | Fabio Brizotti",
+    description:
+      "Notas de engenharia sobre inteligência artificial, automação no WhatsApp, n8n e IA aplicada.",
+    images: ["/opengraph-image"],
   },
 };
 

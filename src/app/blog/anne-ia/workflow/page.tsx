@@ -28,13 +28,6 @@ export const metadata = {
   title: "Como a Anne organiza seu WhatsApp | Fabio Brizotti",
   description:
     "Veja o passo a passo de como a Anne recebe, organiza e responde cada mensagem do seu WhatsApp — sem travar a loja nos momentos de pico.",
-  keywords: [
-    "atendimento automatizado",
-    "automação WhatsApp",
-    "organização de atendimento",
-    "Anne IA",
-    "Fabio Brizotti",
-  ],
   authors: [{ name: "Fabio Brizotti", url: baseUrl }],
   alternates: { canonical: postUrl },
   openGraph: {
@@ -48,12 +41,21 @@ export const metadata = {
     publishedTime: "2026-10-02T00:00:00-03:00",
     authors: ["Fabio Brizotti"],
     tags: ["WhatsApp", "automação", "atendimento"],
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Como a Anne organiza seu WhatsApp",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Como a Anne organiza seu WhatsApp",
     description:
       "Do primeiro oi até a resposta: o fluxo que mantém seu WhatsApp organizado mesmo nos dias de pico.",
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -67,8 +69,11 @@ const jsonLd = {
   name: "Como a Anne organiza seu WhatsApp",
   description:
     "Fluxo de atendimento automatizado no WhatsApp: recepção, proteção, pausa humana, triagem e fila.",
+  image: `${baseUrl}/opengraph-image`,
   inLanguage: "pt-BR",
   url: postUrl,
+  datePublished: "2026-10-02",
+  dateModified: "2026-10-02",
   step: stepNames.map((name, i) => ({
     "@type": "HowToStep",
     position: i + 1,

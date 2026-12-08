@@ -10,20 +10,7 @@ const postUrl = `${baseUrl}/blog/anne-ia`;
 export const metadata = {
   title: "Anne IA: o fim do vácuo no WhatsApp | Fabio Brizotti",
   description:
-    "Cinco minutos sem resposta custam a venda. Como a Anne IA atende no WhatsApp com inteligência artificial: entende texto e áudio, consulta estoque e preço na fonte, e passa para humano quando precisa. Automação com n8n e Evolution API.",
-  keywords: [
-    "inteligência artificial",
-    "IA no WhatsApp",
-    "atendimento automatizado",
-    "automação WhatsApp",
-    "chatbot WhatsApp",
-    "n8n",
-    "Evolution API",
-    "automação comercial",
-    "atendimento com IA",
-    "Anne IA",
-    "Fabio Brizotti",
-  ],
+    "Cinco minutos sem resposta custam a venda. Como a Anne IA atende no WhatsApp com IA, entende texto e áudio, consulta estoque e passa para humano quando precisa.",
   authors: [{ name: "Fabio Brizotti", url: baseUrl }],
   alternates: { canonical: postUrl },
   openGraph: {
@@ -37,12 +24,21 @@ export const metadata = {
     publishedTime: "2026-10-01T00:00:00-03:00",
     authors: ["Fabio Brizotti"],
     tags: ["inteligência artificial", "WhatsApp", "automação", "n8n"],
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Anne IA: o fim do vácuo no WhatsApp",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Anne IA: o fim do vácuo no WhatsApp",
     description:
       "Atendimento inteligente no WhatsApp com IA: resposta imediata, tom da sua empresa, 24h por dia.",
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -53,11 +49,20 @@ export const metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
+  mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
   headline: "Anne IA: o fim do vácuo no WhatsApp",
   description:
     "Como a Anne IA atende no WhatsApp com inteligência artificial: entende texto e áudio, consulta estoque e preço na fonte, e passa para humano quando precisa.",
+  image: [`${baseUrl}/opengraph-image`],
   author: { "@type": "Person", name: "Fabio Brizotti", url: baseUrl },
+  publisher: {
+    "@type": "Person",
+    name: "Fabio Brizotti",
+    url: baseUrl,
+    logo: { "@type": "ImageObject", url: `${baseUrl}/opengraph-image` },
+  },
   datePublished: "2026-10-01",
+  dateModified: "2026-10-01",
   inLanguage: "pt-BR",
   url: postUrl,
   keywords: "inteligência artificial, WhatsApp, automação, n8n, atendimento automatizado",
