@@ -42,6 +42,9 @@ export const metadata: Metadata = {
       "pt-BR": baseUrl,
       "x-default": baseUrl,
     },
+    types: {
+      "application/rss+xml": `${baseUrl}/feed.xml`,
+    },
   },
   openGraph: {
     type: "website",
