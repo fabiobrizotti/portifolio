@@ -26,5 +26,29 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    {
+      url: "https://fabiobrizotti.com.br/privacidade",
+      lastModified: new Date("2026-12-08"),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: "https://fabiobrizotti.com.br/termos",
+      lastModified: new Date("2026-12-08"),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: "https://fabiobrizotti.com.br/cookies",
+      lastModified: new Date("2026-12-08"),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: "https://fabiobrizotti.com.br/acessibilidade",
+      lastModified: new Date("2026-12-08"),
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
   ];
 }
