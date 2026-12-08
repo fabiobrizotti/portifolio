@@ -1,8 +1,9 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, MessageCircle, Settings2, Database, Users } from "lucide-react";
+import { ArrowRight, MessageCircle, Settings2, Database, Users } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Rise } from "./motion";
 import { Footer } from "@/components/Footer";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
 
 const baseUrl = "https://fabiobrizotti.com.br";
 const postUrl = `${baseUrl}/blog/anne-ia`;
@@ -90,12 +91,13 @@ export default function AnneIaPost() {
       <Navbar />
 
       <main id="conteudo" className="max-w-4xl mx-auto px-6 relative z-10 pt-32 pb-16 space-y-12">
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" /> /blog
-        </Link>
+        <Breadcrumbs
+          items={[
+            { label: "Início", href: "/" },
+            { label: "Blog", href: "/blog" },
+            { label: "Anne IA" },
+          ]}
+        />
 
         {/* Hero */}
         <div className="space-y-4">
