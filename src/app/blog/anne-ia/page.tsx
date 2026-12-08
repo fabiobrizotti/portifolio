@@ -69,6 +69,42 @@ const jsonLd = {
   keywords: "inteligência artificial, WhatsApp, automação, n8n, atendimento automatizado",
 };
 
+const faq = [
+  {
+    q: "O que é a Anne IA?",
+    a: "A Anne IA é um atendimento automatizado para WhatsApp. Ela responde clientes com a inteligência artificial e o tom da sua empresa, entende texto e áudio, consulta estoque, preço e frete na fonte, e passa a conversa para um humano quando o caso exige.",
+  },
+  {
+    q: "Como a Anne responde no WhatsApp?",
+    a: "A pessoa escreve do jeito dela, sem menu de digite 1 ou 2. A Anne interpreta a mensagem, busca o dado atualizado antes de responder e devolve a resposta em blocos curtos, no ritmo de uma conversa humana.",
+  },
+  {
+    q: "A Anne substitui o atendimento humano?",
+    a: "Não. Ela cobre o primeiro atendimento e o repetitivo, e chama gente quando percebe um caso que precisa de pessoa, passando a conversa com contexto. O humano continua no controle dos assuntos que importam.",
+  },
+  {
+    q: "Que tipos de negócio usam a Anne?",
+    a: "Doceria, restaurante e varejo local que recebem pedido o dia todo, além de profissional liberal, prestador de serviço e operação B2B que precisa triar e responder mensagens repetidas com rapidez.",
+  },
+  {
+    q: "A Anne inventa informação de estoque ou preço?",
+    a: "Não. Ela consulta o dado na fonte antes de responder e monta o pedido com base no que está cadastrado. Quando a informação não existe, ela evita inventar e aciona o atendimento humano.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+
 function SectionLabel({ children }: { children: string }) {
   return (
     <h2 className="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">
@@ -278,6 +314,29 @@ export default function AnneIaPost() {
             respondendo com os dados do seu negócio e passando para a equipe
             quando o assunto aperta.
           </p>
+        </section>
+        </Rise>
+
+        {/* FAQ */}
+        <Rise>
+        <section className="space-y-4" aria-labelledby="faq-title">
+          <h2 id="faq-title" className="text-xl font-medium text-white tracking-tight">
+            Perguntas frequentes
+          </h2>
+          <dl className="space-y-4">
+            {faq.map((item) => (
+              <div key={item.q} className="rounded-xl bg-zinc-900/50 border border-zinc-800/60 p-4">
+                <dt className="font-medium text-zinc-100">{item.q}</dt>
+                <dd className="mt-2 text-sm text-zinc-300 leading-relaxed">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+            }}
+          />
         </section>
         </Rise>
 
