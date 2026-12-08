@@ -242,7 +242,7 @@ function StepItem({
         <span className="flex items-center justify-center w-14 h-14 rounded-2xl bg-zinc-950 border border-zinc-800/80">
           <s.icon className={`w-5 h-5 ${s.color}`} />
         </span>
-        <span className="mt-2 text-[10px] font-mono text-zinc-500">
+        <span className="mt-2 text-[10px] font-mono text-zinc-400">
           {String(i + 1).padStart(2, "0")}
         </span>
       </div>

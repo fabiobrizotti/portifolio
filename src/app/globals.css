@@ -16,6 +16,15 @@ html {
   .blog-card:hover {
     transform: none;
   }
+  /* Respeita a preferência de redução de movimento em toda a interface. */
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 body {
@@ -28,6 +37,12 @@ body {
 ::selection {
   background: #27272a;
   color: #ffffff;
+}
+
+/* Indicador de foco visível e de alto contraste para navegação por teclado. */
+:focus-visible {
+  outline: 2px solid #fafafa;
+  outline-offset: 2px;
 }
 
 /* Subtle pixel micro-accent classes for elegant retro touch */
