@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Home, ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { Footer } from "@/components/Footer";
 
 export default function NotFound() {
   return (
@@ -45,6 +46,7 @@ export default function NotFound() {
           </div>
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

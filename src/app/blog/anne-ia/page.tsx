@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, MessageCircle, Settings2, Database, Users } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Rise } from "./motion";
+import { Footer } from "@/components/Footer";
 
 const baseUrl = "https://fabiobrizotti.com.br";
 const postUrl = `${baseUrl}/blog/anne-ia`;
@@ -292,6 +293,7 @@ export default function AnneIaPost() {
         </section>
         </Rise>
       </main>
+      <Footer />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import { ArrowLeft } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { Rise } from "../motion";
 import { WorkflowNodes } from "./nodes";
+import { Footer } from "@/components/Footer";
 
 const baseUrl = "https://fabiobrizotti.com.br";
 const postUrl = `${baseUrl}/blog/anne-ia/workflow`;
@@ -145,6 +146,7 @@ export default function WorkflowPage() {
           </section>
         </Rise>
       </main>
+      <Footer />
     </div>
   );
 }

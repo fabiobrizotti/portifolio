@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/Navbar";
 import { BlogCard } from "@/components/BlogCard";
+import { Footer } from "@/components/Footer";
 
 export const metadata = {
   title: "Blog | Fabio Brizotti",
@@ -56,6 +57,7 @@ export default function BlogIndex() {
           />
         </div>
       </main>
+      <Footer />
     </div>
   );
 }

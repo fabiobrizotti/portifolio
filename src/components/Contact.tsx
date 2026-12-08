@@ -33,7 +33,7 @@ export const Contact = () => {
                   <div className="text-xs font-medium text-zinc-200">fabio.brizottilab@gmail.com</div>
                 </div>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors" />
+              <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors" />
             </a>
 
             <a
@@ -51,7 +51,7 @@ export const Contact = () => {
                   <div className="text-xs font-medium text-zinc-200">github.com/fabiobrizotti</div>
                 </div>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors" />
+              <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors" />
             </a>
 
             <a
@@ -69,7 +69,7 @@ export const Contact = () => {
                   <div className="text-xs font-medium text-zinc-200">Fabio Brizotti</div>
                 </div>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-zinc-500 group-hover:text-white transition-colors" />
+              <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors" />
             </a>
 
             <div className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-950/60 border border-zinc-800/70 text-zinc-200">
