@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://fabiobrizotti.vercel.app/sitemap.xml",
+    sitemap: "https://fabiobrizotti.com.br/sitemap.xml",
   };
 }

@@ -3,7 +3,7 @@ import { ArrowLeft, ArrowRight, MessageCircle, Settings2, Database, Users } from
 import { Navbar } from "@/components/Navbar";
 import { Rise } from "./motion";
 
-const baseUrl = "https://fabiobrizotti.vercel.app";
+const baseUrl = "https://fabiobrizotti.com.br";
 const postUrl = `${baseUrl}/blog/anne-ia`;
 
 export const metadata = {

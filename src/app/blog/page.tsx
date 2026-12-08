@@ -13,11 +13,11 @@ export const metadata = {
     "IA aplicada",
     "atendimento automatizado",
   ],
-  alternates: { canonical: "https://fabiobrizotti.vercel.app/blog" },
+  alternates: { canonical: "https://fabiobrizotti.com.br/blog" },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "https://fabiobrizotti.vercel.app/blog",
+    url: "https://fabiobrizotti.com.br/blog",
     title: "Blog | Fabio Brizotti",
     description:
       "Notas de engenharia sobre inteligência artificial, automação no WhatsApp, n8n e IA aplicada.",

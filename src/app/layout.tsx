@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
-const baseUrl = "https://fabiobrizotti.vercel.app";
+const baseUrl = "https://fabiobrizotti.com.br";
 
 export const viewport: Viewport = {
   width: "device-width",

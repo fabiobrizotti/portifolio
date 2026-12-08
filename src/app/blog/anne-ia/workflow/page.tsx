@@ -4,7 +4,7 @@ import { Navbar } from "@/components/Navbar";
 import { Rise } from "../motion";
 import { WorkflowNodes } from "./nodes";
 
-const baseUrl = "https://fabiobrizotti.vercel.app";
+const baseUrl = "https://fabiobrizotti.com.br";
 const postUrl = `${baseUrl}/blog/anne-ia/workflow`;
 
 const stepNames = [

@@ -74,7 +74,7 @@ export const portfolioData: PortfolioData = {
  personal: {
  name: "Fabio Brizotti",
  fullName: "Fabio Luis Brizotti Filho",
- domain: "fabiobrizotti.dev",
+ domain: "fabiobrizotti.com.br",
   role: "Desenvolvedor Autônomo",
   headline: "Sistemas web, automações e integrações de IA focados na operação real de empresas.",
  availabilityStatus: "Disponível para projetos",
