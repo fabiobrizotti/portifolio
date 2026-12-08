@@ -85,18 +85,6 @@ export const Contact = () => {
             </div>
           </div>
         </div>
-
-        
-        <nav aria-label="Navegação secundária" className="flex flex-wrap items-center justify-center gap-6 text-sm text-slate-400 mb-8 border-t border-slate-800/80 pt-8">
-          <a href="#sobre" className="hover:text-[#FF5500] transition-colors duration-300 ease-in-out">Sobre</a>
-          <a href="#experiencia" className="hover:text-[#FF5500] transition-colors duration-300 ease-in-out">Experiência</a>
-          <a href="#projetos" className="hover:text-[#FF5500] transition-colors duration-300 ease-in-out">Projetos</a>
-          <a href="#contato" className="hover:text-[#FF5500] transition-colors duration-300 ease-in-out">Contato</a>
-        </nav>
-
-        <footer className="pt-8 pb-12 text-center text-xs text-zinc-400 font-mono">
-          <p>© {new Date().getFullYear()} Fabio Brizotti. Construído com Next.js & Tailwind CSS.</p>
-        </footer>
       </div>
     </section>
   );

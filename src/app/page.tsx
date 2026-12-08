@@ -5,6 +5,7 @@ import { Experience } from "@/components/Experience";
 import { Projects } from "@/components/Projects";
 import { Skills } from "@/components/Skills";
 import { Contact } from "@/components/Contact";
+import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -14,7 +15,7 @@ export default function Home() {
 
       <Navbar />
 
-      <main className="max-w-4xl mx-auto px-6 relative z-10 space-y-4">
+      <main id="conteudo" className="max-w-4xl mx-auto px-6 relative z-10 space-y-4">
         <Hero />
         <About />
         <Experience />
@@ -22,6 +23,8 @@ export default function Home() {
         <Skills />
         <Contact />
       </main>
+
+      <Footer />
     </div>
   );
 }
