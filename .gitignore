@@ -33,6 +33,7 @@ yarn-error.log*
 
 # directorys and files
 specs.md
+graphify-out/
 
 # local env files
 .env*.local
