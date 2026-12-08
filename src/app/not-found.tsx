@@ -10,7 +10,7 @@ export default function NotFound() {
 
       <Navbar />
 
-      <main className="max-w-4xl mx-auto px-6 relative z-10 pt-36 pb-16 flex items-center justify-center">
+      <main id="conteudo" className="max-w-4xl mx-auto px-6 relative z-10 pt-36 pb-16 flex items-center justify-center">
         <div className="w-full max-w-md text-center space-y-6 rounded-2xl bg-zinc-900/50 border border-zinc-800/80 p-10">
           {/* Status pill, same style as the Hero badge */}
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-zinc-900/90 border border-zinc-800 text-zinc-300">

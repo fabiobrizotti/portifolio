@@ -3,6 +3,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Geist } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { ConsentBanner } from "@/components/ConsentBanner";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -126,7 +127,14 @@ export default function RootLayout({
         />
       </head>
       <body className="font-sans antialiased bg-slate-950 text-slate-100 min-h-screen">
+        <a
+          href="#conteudo"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:text-zinc-950"
+        >
+          Pular para o conteúdo
+        </a>
         {children}
+        <ConsentBanner />
         <SpeedInsights />
       </body>
     </html>

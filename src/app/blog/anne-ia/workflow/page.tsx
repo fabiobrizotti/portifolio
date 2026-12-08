@@ -88,7 +88,7 @@ export default function WorkflowPage() {
 
       <Navbar />
 
-      <main className="max-w-3xl mx-auto px-6 relative z-10 pt-32 pb-16 space-y-10">
+      <main id="conteudo" className="max-w-3xl mx-auto px-6 relative z-10 pt-32 pb-16 space-y-10">
         <Link
           href="/blog"
           className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors"

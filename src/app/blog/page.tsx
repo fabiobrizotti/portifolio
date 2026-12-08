@@ -32,7 +32,7 @@ export default function BlogIndex() {
 
       <Navbar />
 
-      <main className="max-w-4xl mx-auto px-6 relative z-10 pt-32 pb-16 space-y-8">
+      <main id="conteudo" className="max-w-4xl mx-auto px-6 relative z-10 pt-32 pb-16 space-y-8">
         <div>
           <h2 className="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">
             {"// Blog"}
