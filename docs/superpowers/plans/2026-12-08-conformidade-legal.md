@@ -14,7 +14,7 @@
 
 - **Zero dependências novas** (nem framework de teste). Verificação = `npm run typecheck`, `npm run lint`, `npm run build`, `grep` e checagem manual/`a11y-audit`.
 - **Domínio único:** `https://fabiobrizotti.com.br` em todo metadado/canonical/sitemap/robots/JSON-LD. Zero `vercel.app` ou `fabiobrizotti.dev`.
-- **Controlador (pessoa física):** Fabio Luis Brizotti Filho · Tietê/SP — Brasil · `fabio.brizottilab@gmail.com`.
+- **Controlador (pessoa física):** Fabio Luis Brizotti Filho · Tietê/SP — Brasil · `contato@fabiobrizotti.com.br`.
 - **Idioma:** todo o conteúdo em pt-BR.
 - **Speed Insights é cookieless** → banner **não bloqueia** navegação nem gateia o script.
 - **Docs legais:** `updatedAt = "2026-12-08"`, `version = "1.0"`.
@@ -113,7 +113,7 @@ export const legal: LegalConfig = {
     name: "Fabio Luis Brizotti Filho",
     type: "pessoa física",
     location: "Tietê/SP — Brasil",
-    email: "fabio.brizottilab@gmail.com",
+    email: "contato@fabiobrizotti.com.br",
   },
   site: {
     name: "Fabio Brizotti",

@@ -101,7 +101,7 @@ export const Navbar = () => {
             <Linkedin className="w-4 h-4" />
           </a>
           <a
-            href="mailto:fabio.brizottilab@gmail.com"
+            href="mailto:contato@fabiobrizotti.com.br"
             className="p-1.5 text-zinc-400 hover:text-white transition-colors duration-300 ease-in-out rounded-md hover:bg-white/5"
             aria-label="Email"
           >

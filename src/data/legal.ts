@@ -10,7 +10,7 @@ export const legal: LegalConfig = {
     name: "Fabio Luis Brizotti Filho",
     type: "pessoa física",
     location: "Tietê/SP — Brasil",
-    email: "fabio.brizottilab@gmail.com",
+    email: "contato@fabiobrizotti.com.br",
   },
   site: {
     name: "Fabio Brizotti",

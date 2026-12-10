@@ -71,6 +71,6 @@ Plataforma de atendimento inteligente baseada em microsserviços e IA multimodal
 
 ## 📬 Contato
 
-- **Email**: [fabio.brizottilab@gmail.com](mailto:fabio.brizottilab@gmail.com)
+- **Email**: [contato@fabiobrizotti.com.br](mailto:contato@fabiobrizotti.com.br)
 - **GitHub**: [github.com/fabiobrizotti](https://github.com/fabiobrizotti)
 - **LinkedIn**: [linkedin.com/in/fabiobrizotti](https://www.linkedin.com/in/fabiobrizotti/)

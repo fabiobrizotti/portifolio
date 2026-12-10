@@ -57,7 +57,7 @@ feito por `mailto:` e redes sociais. A única coleta automática hoje é o
 | Natureza do site | Portfólio somente leitura |
 | Coleta automática | Vercel Speed Insights (cookieless, agregado) |
 | Base legal do Speed Insights | Legítimo interesse (LGPD Art. 7, IX) — métricas de desempenho/segurança; sem cookies e sem perfilamento |
-| Contato de privacidade | `fabio.brizottilab@gmail.com` (canal do encarregado) |
+| Contato de privacidade | `contato@fabiobrizotti.com.br` (canal do encarregado) |
 | Idioma | pt-BR |
 | Framework | Next.js 15 App Router + Tailwind (já existente) |
 
@@ -132,7 +132,7 @@ export const legal = {
     name: "Fabio Luis Brizotti Filho",
     type: "pessoa física",
     location: "Tietê/SP — Brasil",
-    email: "fabio.brizottilab@gmail.com",
+    email: "contato@fabiobrizotti.com.br",
   },
   site: { name: "Fabio Brizotti", domain: "fabiobrizotti.com.br" },
   updatedAt: "2026-12-08", // data de vigência dos documentos

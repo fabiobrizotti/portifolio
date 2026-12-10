@@ -21,7 +21,7 @@ export const Contact = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             <a
-              href="mailto:fabio.brizottilab@gmail.com"
+              href="mailto:contato@fabiobrizotti.com.br"
               className="flex items-center justify-between p-3.5 rounded-xl bg-zinc-950/60 border border-zinc-800/70 text-zinc-200 hover:text-white hover:border-zinc-700 transition-all group"
             >
               <div className="flex items-center gap-3">
@@ -30,7 +30,7 @@ export const Contact = () => {
                 </div>
                 <div>
                   <div className="text-xs text-zinc-400 font-mono">Email</div>
-                  <div className="text-xs font-medium text-zinc-200">fabio.brizottilab@gmail.com</div>
+                  <div className="text-xs font-medium text-zinc-200">contato@fabiobrizotti.com.br</div>
                 </div>
               </div>
               <ArrowUpRight className="w-4 h-4 text-zinc-400 group-hover:text-white transition-colors" />
