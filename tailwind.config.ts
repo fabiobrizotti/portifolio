@@ -6,7 +6,8 @@ const config: Config = {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
-  darkMode: "class",
+  // Theme is driven by the `color-scheme` meta tag and CSS `light-dark()`.
+  darkMode: "media",
   theme: {
     extend: {
       colors: {
