@@ -1,0 +1,23 @@
+{
+  "name": "Fábio Brizotti | Desenvolvedor Autônomo & IA",
+  "short_name": "Fábio Brizotti",
+  "description": "Portfólio de Fábio Brizotti: Desenvolvedor Autônomo focado em automações, IA e sistemas web.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090a0f",
+  "theme_color": "#020617",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
