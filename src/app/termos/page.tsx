@@ -15,7 +15,7 @@ export default function TermosPage() {
     <LegalArticle title="Termos de Uso" updatedAt={legal.updatedAt}>
       <p>
         Estes Termos de Uso regulam o acesso e a utilização do site{" "}
-        <strong className="text-white">{legal.site.domain}</strong>. Ao navegar
+        <strong className="text-foreground">{legal.site.domain}</strong>. Ao navegar
         por ele, você concorda com as condições abaixo.
       </p>
 
@@ -81,7 +81,7 @@ export default function TermosPage() {
       <p>
         Estes termos são regidos pela legislação brasileira. Eventuais
         controvérsias serão resolvidas no foro da comarca de{" "}
-        <strong className="text-white">Tietê/SP</strong>, salvo disposição legal
+        <strong className="text-foreground">Tietê/SP</strong>, salvo disposição legal
         em contrário.
       </p>
 

@@ -31,19 +31,19 @@ export function ConsentBanner() {
     <div
       role="region"
       aria-label="Aviso de privacidade"
-      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:max-w-sm z-50 rounded-xl border border-zinc-700 bg-zinc-900 p-4 text-sm text-zinc-300 shadow-lg"
+      className="fixed bottom-4 left-4 right-4 sm:left-auto sm:max-w-sm z-50 rounded-xl border border-border bg-card p-4 text-sm text-foreground shadow-lg"
     >
       <p>
         Este site usa métricas anônimas de desempenho (sem cookies de
         rastreamento). Saiba mais na{" "}
-        <Link className="underline underline-offset-2 hover:text-white" href="/cookies">
+        <Link className="underline underline-offset-2 hover:text-foreground" href="/cookies">
           Política de Cookies
         </Link>
         .
       </p>
       <button
         onClick={dismiss}
-        className="mt-3 rounded-lg bg-white px-4 py-2 text-xs font-medium text-zinc-950 hover:bg-zinc-200 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="mt-3 rounded-lg bg-card px-4 py-2 text-xs font-medium text-foreground hover:bg-muted transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         Entendi
       </button>

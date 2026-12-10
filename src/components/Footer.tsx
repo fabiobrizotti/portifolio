@@ -10,8 +10,8 @@ const legalLinks = [
 
 export const Footer = () => {
   return (
-    <footer className="border-t border-zinc-800/60 py-10">
-      <div className="max-w-4xl mx-auto px-6 flex flex-col items-center gap-4 text-xs text-zinc-400">
+    <footer className="border-t border-border/60 py-10">
+      <div className="max-w-4xl mx-auto px-6 flex flex-col items-center gap-4 text-xs text-muted-foreground">
         <nav
           aria-label="Links legais"
           className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2"
@@ -20,7 +20,7 @@ export const Footer = () => {
             <Link
               key={item.href}
               href={item.href}
-              className="hover:text-white transition-colors"
+              className="hover:text-foreground transition-colors"
             >
               {item.label}
             </Link>
@@ -37,7 +37,7 @@ export const Footer = () => {
           {legal.controller.type} · {legal.controller.location} ·{" "}
           <a
             href={`mailto:${legal.controller.email}`}
-            className="hover:text-white transition-colors underline underline-offset-2"
+            className="hover:text-foreground transition-colors underline underline-offset-2"
           >
             {legal.controller.email}
           </a>

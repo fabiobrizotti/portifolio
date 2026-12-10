@@ -6,19 +6,19 @@ export const Hero = () => {
     <section className="pt-32 pb-16">
       <div className="flex flex-col gap-6">
         {/* Status Pill with subtle retro pixel accent */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-zinc-900/90 border border-zinc-800 text-zinc-300 w-fit">
-          <span className="w-1.5 h-1.5 rounded-[1px] bg-emerald-400 animate-pulse" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-card/90 border border-border text-foreground w-fit">
+          <span className="w-1.5 h-1.5 rounded-[1px] bg-success animate-pulse" />
           <span>Desenvolvedor Autônomo</span>
-          <span className="text-zinc-400">•</span>
-          <span className="text-zinc-400">Tietê - SP, Brasil</span>
+          <span className="text-muted-foreground">•</span>
+          <span className="text-muted-foreground">Tietê - SP, Brasil</span>
         </div>
 
         {/* Main Title */}
         <div className="space-y-3">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-white">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground">
             Fabio Brizotti
           </h1>
-          <p className="text-lg sm:text-xl text-zinc-400 max-w-2xl leading-relaxed font-normal">
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl leading-relaxed font-normal">
             Sistemas web, automações e integrações de IA focados na operação real de empresas.
           </p>
         </div>
@@ -27,14 +27,14 @@ export const Hero = () => {
         <div className="flex flex-wrap items-center gap-3 pt-2">
           <a
             href="#projetos"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium bg-white text-zinc-950 hover:bg-zinc-200 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium bg-card text-foreground hover:bg-muted transition-colors"
           >
             <span>Ver Anne IA</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
           <a
             href="#sobre"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-700 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium bg-card border border-border text-foreground hover:text-foreground hover:border-border transition-colors"
           >
             <span>Minha Trajetória</span>
           </a>

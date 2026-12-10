@@ -1,4 +1,3 @@
-import { Navbar } from "@/components/Navbar";
 import { BlogCard } from "@/components/BlogCard";
 import { Footer } from "@/components/Footer";
 
@@ -40,20 +39,19 @@ export const metadata = {
 
 export default function BlogIndex() {
   return (
-    <div className="min-h-screen bg-[#090a0f] text-zinc-100 relative overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-zinc-800/10 blur-[120px] pointer-events-none rounded-full" />
+    <div className="min-h-screen bg-background text-foreground relative overflow-hidden">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-card/10 blur-[120px] pointer-events-none rounded-full" />
 
-      <Navbar />
 
       <main id="conteudo" className="max-w-4xl mx-auto px-6 relative z-10 pt-32 pb-16 space-y-8">
         <div>
-          <p className="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">
+          <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">
             {"// Blog"}
           </p>
-          <h1 className="text-xl font-medium text-white tracking-tight">
+          <h1 className="text-xl font-medium text-foreground tracking-tight">
             Notas de engenharia
           </h1>
-          <p className="text-sm text-zinc-400 leading-relaxed mt-2 max-w-2xl">
+          <p className="text-sm text-muted-foreground leading-relaxed mt-2 max-w-2xl">
             Análises técnicas tiradas do campo: o que foi mantido, o que precisa
             de conserto e o veredito sem rodeio.
           </p>

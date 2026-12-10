@@ -20,7 +20,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   };
 
   return (
-    <nav aria-label="Trilha de navegação" className="text-xs font-mono text-zinc-400">
+    <nav aria-label="Trilha de navegação" className="text-xs font-mono text-muted-foreground">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
@@ -31,14 +31,14 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
           return (
             <li key={item.label} className="flex items-center gap-1.5">
               {item.href && !last ? (
-                <Link href={item.href} className="hover:text-white transition-colors">
+                <Link href={item.href} className="hover:text-foreground transition-colors">
                   {item.label}
                 </Link>
               ) : (
-                <span className={last ? "text-zinc-300" : undefined}>{item.label}</span>
+                <span className={last ? "text-foreground" : undefined}>{item.label}</span>
               )}
               {!last && (
-                <span aria-hidden="true" className="text-zinc-600">
+                <span aria-hidden="true" className="text-muted-foreground">
                   /
                 </span>
               )}

@@ -48,7 +48,7 @@ export default function AcessibilidadePage() {
       <h2>4. Avaliação</h2>
       <p>
         A avaliação mais recente foi realizada em{" "}
-        <strong className="text-white">{legal.updatedAt}</strong>, por inspeção
+        <strong className="text-foreground">{legal.updatedAt}</strong>, por inspeção
         das páginas e verificação de contraste, estrutura e navegação por teclado.
       </p>
 
@@ -57,7 +57,7 @@ export default function AcessibilidadePage() {
         Se você encontrar qualquer dificuldade de acesso, escreva para{" "}
         <a href={`mailto:${legal.controller.email}`}>{legal.controller.email}</a>{" "}
         descrevendo a página e o problema. O retorno será dado em até{" "}
-        <strong className="text-white">15 dias</strong>, com a correção ou uma
+        <strong className="text-foreground">15 dias</strong>, com a correção ou uma
         alternativa de acesso.
       </p>
     </LegalArticle>

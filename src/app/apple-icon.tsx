@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { BRAND_COLORS } from "@/lib/brand-palette";
 
 export const size = {
   width: 180,
@@ -12,16 +13,16 @@ export default function AppleIcon() {
       <div
         style={{
           fontSize: 84,
-          background: "#020617",
+          background: BRAND_COLORS.icon.background,
           width: "100%",
           height: "100%",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          color: "#38bdf8",
+          color: BRAND_COLORS.icon.accent,
           fontWeight: 800,
           borderRadius: "24%",
-          border: "4px solid #38bdf8",
+          border: `4px solid ${BRAND_COLORS.icon.accent}`,
         }}
       >
         FB

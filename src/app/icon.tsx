@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { BRAND_COLORS } from "@/lib/brand-palette";
 
 export const size = {
   width: 32,
@@ -12,16 +13,16 @@ export default function Icon() {
       <div
         style={{
           fontSize: 16,
-          background: "#020617",
+          background: BRAND_COLORS.icon.background,
           width: "100%",
           height: "100%",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          color: "#38bdf8",
+          color: BRAND_COLORS.icon.accent,
           fontWeight: 800,
           borderRadius: "20%",
-          border: "1px solid #38bdf8",
+          border: `1px solid ${BRAND_COLORS.icon.accent}`,
         }}
       >
         FB

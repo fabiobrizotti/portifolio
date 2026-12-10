@@ -30,13 +30,13 @@ const experiences: ExperienceItem[] = [
 
 export const Experience = () => {
   return (
-    <section id="experiencia" className="py-14 border-t border-zinc-800/60">
+    <section id="experiencia" className="py-14 border-t border-border/60">
       <div className="space-y-8">
         <div>
-          <h2 className="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">
+          <h2 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">
             // 02. Carreira
           </h2>
-          <h3 className="text-xl font-medium text-white tracking-tight">
+          <h3 className="text-xl font-medium text-foreground tracking-tight">
             Experiência
           </h3>
         </div>
@@ -45,23 +45,23 @@ export const Experience = () => {
           {experiences.map((exp, index) => (
             <div
               key={index}
-              className="p-6 rounded-xl bg-zinc-900/40 border border-zinc-800/80 transition-all hover:border-zinc-700/80"
+              className="p-6 rounded-xl bg-card/40 border border-border/80 transition-all hover:border-border/80"
             >
               <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
                 <div>
-                  <h4 className="text-base font-medium text-zinc-100">
+                  <h4 className="text-base font-medium text-foreground">
                     {exp.role}
                   </h4>
-                  <p className="text-xs text-zinc-400 font-medium">
+                  <p className="text-xs text-muted-foreground font-medium">
                     {exp.company}
                   </p>
                 </div>
-                <span className="text-xs font-mono text-zinc-400">
+                <span className="text-xs font-mono text-muted-foreground">
                   {exp.period}
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4">
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed mb-4">
                 {exp.description}
               </p>
 
@@ -69,7 +69,7 @@ export const Experience = () => {
                 {exp.tags.map((tag, tagIndex) => (
                   <span
                     key={tagIndex}
-                    className="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-zinc-800/60 border border-zinc-700/40 text-zinc-300"
+                    className="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-card/60 border border-border/40 text-foreground"
                   >
                     {tag}
                   </span>

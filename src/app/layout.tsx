@@ -4,6 +4,9 @@ import { Geist } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { ConsentBanner } from "@/components/ConsentBanner";
+import { Navbar } from "@/components/Navbar";
+import { THEME_BOOTSTRAP_SCRIPT } from "@/lib/theme";
+import { BRAND_COLORS } from "@/lib/brand-palette";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
@@ -13,7 +16,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#020617",
+  themeColor: BRAND_COLORS.icon.background,
 };
 
 export const metadata: Metadata = {
@@ -116,14 +119,18 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
+        <script
+          dangerouslySetInnerHTML={{ __html: THEME_BOOTSTRAP_SCRIPT }}
+        />
       </head>
-      <body className="font-sans antialiased bg-slate-950 text-slate-100 min-h-screen">
+      <body className="font-sans antialiased bg-background text-foreground min-h-screen">
         <a
           href="#conteudo"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-white focus:px-3 focus:py-2 focus:text-sm focus:text-zinc-950"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:text-foreground"
         >
           Pular para o conteúdo
         </a>
+        <Navbar />
         {children}
         <ConsentBanner />
         <SpeedInsights />

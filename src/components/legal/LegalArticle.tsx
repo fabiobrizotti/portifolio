@@ -13,27 +13,27 @@ export function LegalArticle({
   children: React.ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-[#090a0f] text-zinc-100 relative overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-zinc-800/10 blur-[120px] pointer-events-none rounded-full" />
+    <div className="min-h-screen bg-background text-foreground relative overflow-hidden">
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-card/10 blur-[120px] pointer-events-none rounded-full" />
 
       <main id="conteudo" className="max-w-3xl mx-auto px-6 py-24 relative z-10">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm text-zinc-400 hover:text-white transition-colors mb-10"
+          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors mb-10"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
           Voltar ao site
         </Link>
 
         <article>
-          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white mb-2">
+          <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground mb-2">
             {title}
           </h1>
-          <p className="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-10">
+          <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-10">
             Última atualização: {updatedAt} · versão {legal.version}
           </p>
 
-          <div className="space-y-6 text-zinc-300 leading-relaxed [&_h2]:text-white [&_h2]:text-xl [&_h2]:font-medium [&_h2]:mt-10 [&_h2]:mb-1 [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-white [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1">
+          <div className="space-y-6 text-foreground leading-relaxed [&_h2]:text-foreground [&_h2]:text-xl [&_h2]:font-medium [&_h2]:mt-10 [&_h2]:mb-1 [&_a]:underline [&_a]:underline-offset-2 [&_a:hover]:text-foreground [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:space-y-1">
             {children}
           </div>
         </article>

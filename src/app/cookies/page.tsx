@@ -15,7 +15,7 @@ export default function CookiesPage() {
     <LegalArticle title="Política de Cookies" updatedAt={legal.updatedAt}>
       <p>
         Esta política explica o uso de cookies e de armazenamento local no site{" "}
-        <strong className="text-white">{legal.site.domain}</strong>.
+        <strong className="text-foreground">{legal.site.domain}</strong>.
       </p>
 
       <h2>1. O que são cookies e armazenamento local</h2>
@@ -27,7 +27,7 @@ export default function CookiesPage() {
 
       <h2>2. O que este site usa</h2>
       <p>
-        <strong className="text-white">
+        <strong className="text-foreground">
           Este site não utiliza cookies de rastreamento, de publicidade ou de
           perfilamento.
         </strong>{" "}
