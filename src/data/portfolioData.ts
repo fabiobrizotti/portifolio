@@ -1,3 +1,8 @@
+export interface ProjectPillar {
+ title: string;
+ description: string;
+}
+
 export interface Project {
  id: string;
  title: string;
@@ -5,6 +10,7 @@ export interface Project {
  description: string;
  impact: string;
  tags: string[];
+ pillars?: ProjectPillar[];
  githubUrl?: string;
  liveUrl?: string;
  featured: boolean;
@@ -178,6 +184,24 @@ export const portfolioData: PortfolioData = {
  description: "Plataforma self-hosted completa que automatiza o atendimento comercial no WhatsApp. Nasceu da necessidade prática da B&B Doceria, onde o tempo de resposta manual era o principal fator de perda de vendas. A solução integra 5 microsserviços com um único comando, garantindo persistência assíncrona e inteligência multimodal.",
  impact: "Eliminação total do gargalo de atendimento · Zero perda de mensagens · Setup automatizado em um único comando",
  tags: ["Docker", "n8n", "RabbitMQ", "Redis", "PostgreSQL", "pgvector", "Gemini", "LGPD"],
+ pillars: [
+  {
+   title: "Soberania Tecnológica",
+   description: "Tudo roda em Docker com n8n self-hosted. Sem depender de serviços externos.",
+  },
+  {
+   title: "Resiliência a Picos de Tráfego",
+   description: "RabbitMQ e Redis garantem que nenhuma mensagem se perca, mesmo com muitos acessos ao mesmo tempo.",
+  },
+  {
+   title: "Segurança Cognitiva (Guardrails)",
+   description: "Guardrails em XML bloqueiam Prompt Injection. O RAG com pgvector garante respostas baseadas no catálogo real do negócio.",
+  },
+  {
+   title: "Eficiência Operacional & LGPD",
+   description: "Responde áudio, imagem e texto direto no WhatsApp. Um mecanismo de limpeza automática descarta dados a cada 24h, em conformidade com a LGPD.",
+  },
+ ],
  githubUrl: "https://github.com/fabiobrizotti/Anne-IA",
  liveUrl: "https://github.com/fabiobrizotti/Anne-IA#readme",
  featured: true,

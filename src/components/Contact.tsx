@@ -1,5 +1,7 @@
-import React from "react";
 import { Mail, Github, Linkedin, MessageSquare, ArrowUpRight } from "lucide-react";
+import { portfolioData } from "@/data/portfolioData";
+
+const { email, social, availabilityStatus, name } = portfolioData.personal;
 
 export const Contact = () => {
   return (
@@ -21,7 +23,7 @@ export const Contact = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
             <a
-              href="mailto:contato@fabiobrizotti.com.br"
+              href={`mailto:${email}`}
               className="flex items-center justify-between p-3.5 rounded-xl bg-card/60 border border-border/70 text-foreground hover:text-foreground hover:border-border transition-all group"
             >
               <div className="flex items-center gap-3">
@@ -30,14 +32,14 @@ export const Contact = () => {
                 </div>
                 <div>
                   <div className="text-xs text-muted-foreground font-mono">Email</div>
-                  <div className="text-xs font-medium text-foreground">contato@fabiobrizotti.com.br</div>
+                  <div className="text-xs font-medium text-foreground">{email}</div>
                 </div>
               </div>
               <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
             </a>
 
             <a
-              href="https://github.com/fabiobrizotti"
+              href={social.github}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-between p-3.5 rounded-xl bg-card/60 border border-border/70 text-foreground hover:text-foreground hover:border-border transition-all group"
@@ -48,14 +50,16 @@ export const Contact = () => {
                 </div>
                 <div>
                   <div className="text-xs text-muted-foreground font-mono">GitHub</div>
-                  <div className="text-xs font-medium text-foreground">github.com/fabiobrizotti</div>
+                  <div className="text-xs font-medium text-foreground">
+                    {social.github.replace(/^https?:\/\//, "")}
+                  </div>
                 </div>
               </div>
               <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
             </a>
 
             <a
-              href="https://www.linkedin.com/in/fabiobrizotti/"
+              href={social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-between p-3.5 rounded-xl bg-card/60 border border-border/70 text-foreground hover:text-foreground hover:border-border transition-all group"
@@ -66,7 +70,7 @@ export const Contact = () => {
                 </div>
                 <div>
                   <div className="text-xs text-muted-foreground font-mono">LinkedIn</div>
-                  <div className="text-xs font-medium text-foreground">Fabio Brizotti</div>
+                  <div className="text-xs font-medium text-foreground">{name}</div>
                 </div>
               </div>
               <ArrowUpRight className="w-4 h-4 text-muted-foreground group-hover:text-foreground transition-colors" />
@@ -79,7 +83,7 @@ export const Contact = () => {
                 </div>
                 <div>
                   <div className="text-xs text-muted-foreground font-mono">Status</div>
-                  <div className="text-xs font-medium text-success">Disponível para projetos</div>
+                  <div className="text-xs font-medium text-success">{availabilityStatus}</div>
                 </div>
               </div>
             </div>
