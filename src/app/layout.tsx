@@ -7,10 +7,11 @@ import { ConsentBanner } from "@/components/ConsentBanner";
 import { Navbar } from "@/components/Navbar";
 import { THEME_BOOTSTRAP_SCRIPT } from "@/lib/theme";
 import { BRAND_COLORS } from "@/lib/brand-palette";
+import { SITE_URL } from "@/data/site";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
 
-const baseUrl = "https://fabiobrizotti.com.br";
+const baseUrl = SITE_URL;
 
 export const viewport: Viewport = {
   width: "device-width",

@@ -1,3 +1,5 @@
+import { SITE_URL } from "./site";
+
 export interface PostMeta {
   slug: string;
   title: string;
@@ -6,7 +8,7 @@ export interface PostMeta {
   tags: string[];
 }
 
-export const siteUrl = "https://fabiobrizotti.com.br";
+export const siteUrl = SITE_URL;
 
 export const posts: PostMeta[] = [
   {

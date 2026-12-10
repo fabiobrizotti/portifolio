@@ -1,4 +1,6 @@
 import { BlogCard } from "@/components/BlogCard";
+import { SITE_URL } from "@/data/site";
+import { AmbientLighting } from "@/components/AmbientLighting";
 import { Footer } from "@/components/Footer";
 
 export const metadata = {
@@ -6,15 +8,15 @@ export const metadata = {
   description:
     "Notas de engenharia sobre inteligência artificial, automação no WhatsApp, n8n e IA aplicada: arquitetura, automações e atendimento inteligente.",
   alternates: {
-    canonical: "https://fabiobrizotti.com.br/blog",
+    canonical: `${SITE_URL}/blog`,
     types: {
-      "application/rss+xml": "https://fabiobrizotti.com.br/feed.xml",
+      "application/rss+xml": `${SITE_URL}/feed.xml`,
     },
   },
   openGraph: {
     type: "website",
     locale: "pt_BR",
-    url: "https://fabiobrizotti.com.br/blog",
+    url: `${SITE_URL}/blog`,
     title: "Blog | Fabio Brizotti",
     description:
       "Notas de engenharia sobre inteligência artificial, automação no WhatsApp, n8n e IA aplicada.",
@@ -40,7 +42,7 @@ export const metadata = {
 export default function BlogIndex() {
   return (
     <div className="min-h-screen bg-background text-foreground relative overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-card/10 blur-[120px] pointer-events-none rounded-full" />
+      <AmbientLighting />
 
 
       <main id="conteudo" className="max-w-4xl mx-auto px-6 relative z-10 pt-32 pb-16 space-y-8">

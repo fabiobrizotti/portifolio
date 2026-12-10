@@ -1,3 +1,5 @@
+import { SITE_HOST, SITE_URL } from "./site";
+
 export interface LegalConfig {
   controller: { name: string; type: string; location: string; email: string };
   site: { name: string; domain: string; url: string };
@@ -14,8 +16,8 @@ export const legal: LegalConfig = {
   },
   site: {
     name: "Fabio Brizotti",
-    domain: "fabiobrizotti.com.br",
-    url: "https://fabiobrizotti.com.br",
+    domain: SITE_HOST,
+    url: SITE_URL,
   },
   updatedAt: "2026-12-08",
   version: "1.0",

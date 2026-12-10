@@ -1,11 +1,12 @@
 import Link from "next/link";
+import { SITE_URL } from "@/data/site";
 
 export interface BreadcrumbItem {
   label: string;
   href?: string;
 }
 
-const siteUrl = "https://fabiobrizotti.com.br";
+const siteUrl = SITE_URL;
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   const jsonLd = {

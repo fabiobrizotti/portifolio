@@ -3,8 +3,10 @@ import { ArrowRight, MessageCircle, Settings2, Database, Users } from "lucide-re
 import { Rise } from "./motion";
 import { Footer } from "@/components/Footer";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AmbientLighting } from "@/components/AmbientLighting";
+import { SITE_URL } from "@/data/site";
 
-const baseUrl = "https://fabiobrizotti.com.br";
+const baseUrl = SITE_URL;
 const postUrl = `${baseUrl}/blog/anne-ia`;
 
 export const metadata = {
@@ -121,7 +123,7 @@ export default function AnneIaPost() {
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-card/10 blur-[120px] pointer-events-none rounded-full" />
+      <AmbientLighting />
 
 
       <main id="conteudo" className="max-w-4xl mx-auto px-6 relative z-10 pt-32 pb-16 space-y-12">

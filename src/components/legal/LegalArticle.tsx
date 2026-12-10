@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Footer } from "@/components/Footer";
+import { AmbientLighting } from "@/components/AmbientLighting";
 import { legal } from "@/data/legal";
 
 export function LegalArticle({
@@ -14,7 +15,7 @@ export function LegalArticle({
 }) {
   return (
     <div className="min-h-screen bg-background text-foreground relative overflow-hidden">
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-card/10 blur-[120px] pointer-events-none rounded-full" />
+      <AmbientLighting />
 
       <main id="conteudo" className="max-w-3xl mx-auto px-6 py-24 relative z-10">
         <Link

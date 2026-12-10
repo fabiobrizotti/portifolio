@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { SITE_URL } from "@/data/site";
 
 // Crawlers de busca e de IA liberados explicitamente para máxima
 // visibilidade em buscadores tradicionais e em respostas de LLM.
@@ -27,7 +28,7 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: "*", allow: "/" },
       ...aiCrawlers.map((userAgent) => ({ userAgent, allow: "/" })),
     ],
-    sitemap: "https://fabiobrizotti.com.br/sitemap.xml",
-    host: "https://fabiobrizotti.com.br",
+    sitemap: `${SITE_URL}/sitemap.xml`,
+    host: SITE_URL,
   };
 }
