@@ -55,19 +55,22 @@ export const Navbar = () => {
         </Link>
 
         <nav className="hidden sm:flex sm:order-2 items-center gap-6 text-xs font-medium text-muted-foreground">
-          <Link href="/#sobre" className="hover:text-foreground transition-colors duration-300 ease-in-out">
+          <Link href="/#sobre" className="hover:text-accent transition-colors duration-300 ease-in-out">
             Sobre
           </Link>
-          <Link href="/#experiencia" className="hover:text-foreground transition-colors duration-300 ease-in-out">
+          <Link href="/#experiencia" className="hover:text-accent transition-colors duration-300 ease-in-out">
             Experiência
           </Link>
-          <Link href="/#projetos" className="hover:text-foreground transition-colors duration-300 ease-in-out">
+          <Link href="/#projetos" className="hover:text-accent transition-colors duration-300 ease-in-out">
             Projetos
           </Link>
-          <Link href="/blog" className="hover:text-foreground transition-colors duration-300 ease-in-out">
+          <Link href="/#competencias" className="hover:text-accent transition-colors duration-300 ease-in-out">
+            Competências
+          </Link>
+          <Link href="/blog" className="hover:text-accent transition-colors duration-300 ease-in-out">
             Blog
           </Link>
-          <Link href="/#contato" className="hover:text-foreground transition-colors duration-300 ease-in-out">
+          <Link href="/#contato" className="hover:text-accent transition-colors duration-300 ease-in-out">
             Contato
           </Link>
         </nav>
@@ -118,42 +121,49 @@ export const Navbar = () => {
           <nav className="flex flex-col gap-3 text-xs font-medium text-muted-foreground">
             <Link
               href="/#sobre"
-              className="hover:text-foreground transition-colors duration-300 ease-in-out"
+              className="hover:text-accent transition-colors duration-300 ease-in-out"
               onClick={closeMenu}
             >
               Sobre
             </Link>
             <Link
               href="/#experiencia"
-              className="hover:text-foreground transition-colors duration-300 ease-in-out"
+              className="hover:text-accent transition-colors duration-300 ease-in-out"
               onClick={closeMenu}
             >
               Experiência
             </Link>
             <Link
               href="/#projetos"
-              className="hover:text-foreground transition-colors duration-300 ease-in-out"
+              className="hover:text-accent transition-colors duration-300 ease-in-out"
               onClick={closeMenu}
             >
               Projetos
             </Link>
             <Link
+              href="/#competencias"
+              className="hover:text-accent transition-colors duration-300 ease-in-out"
+              onClick={closeMenu}
+            >
+              Competências
+            </Link>
+            <Link
               href="/blog"
-              className="hover:text-foreground transition-colors duration-300 ease-in-out"
+              className="hover:text-accent transition-colors duration-300 ease-in-out"
               onClick={closeMenu}
             >
               Blog
             </Link>
             <Link
               href="/#contato"
-              className="hover:text-foreground transition-colors duration-300 ease-in-out"
+              className="hover:text-accent transition-colors duration-300 ease-in-out"
               onClick={closeMenu}
             >
               Contato
             </Link>
             <a
               href="mailto:contato@fabiobrizotti.com.br"
-              className="flex items-center gap-2 hover:text-foreground transition-colors duration-300 ease-in-out"
+              className="flex items-center gap-2 hover:text-accent transition-colors duration-300 ease-in-out"
               onClick={closeMenu}
             >
               <Mail className="w-4 h-4" />

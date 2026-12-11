@@ -183,8 +183,8 @@ body {
     --secondary-foreground: light-dark(var(--color-secondary-fg-light), var(--color-secondary-fg-dark));
     --muted: light-dark(var(--color-muted-light), var(--color-muted-dark));
     --muted-foreground: light-dark(var(--color-muted-fg-light), var(--color-muted-fg-dark));
-    --accent: light-dark(var(--color-accent-light), var(--color-accent-dark));
-    --accent-foreground: light-dark(var(--color-accent-fg-light), var(--color-accent-fg-dark));
+    --accent: light-dark(var(--color-brand-light), var(--color-brand-dark));
+    --accent-foreground: light-dark(var(--color-primary-fg-light), var(--color-bg-dark));
     --destructive: light-dark(var(--color-destructive-light), var(--color-destructive-dark));
     --destructive-foreground: light-dark(var(--color-destructive-fg-light), var(--color-destructive-fg-dark));
     --border: light-dark(var(--color-border-light), var(--color-border-dark));
@@ -222,8 +222,8 @@ body {
       --secondary-foreground: var(--color-secondary-fg-light);
       --muted: var(--color-muted-light);
       --muted-foreground: var(--color-muted-fg-light);
-      --accent: var(--color-accent-light);
-      --accent-foreground: var(--color-accent-fg-light);
+      --accent: var(--color-brand-light);
+      --accent-foreground: var(--color-primary-fg-light);
       --destructive: var(--color-destructive-light);
       --destructive-foreground: var(--color-destructive-fg-light);
       --border: var(--color-border-light);
@@ -259,8 +259,8 @@ body {
       --secondary-foreground: var(--color-secondary-fg-dark);
       --muted: var(--color-muted-dark);
       --muted-foreground: var(--color-muted-fg-dark);
-      --accent: var(--color-accent-dark);
-      --accent-foreground: var(--color-accent-fg-dark);
+      --accent: var(--color-brand-dark);
+      --accent-foreground: var(--color-bg-dark);
       --destructive: var(--color-destructive-dark);
       --destructive-foreground: var(--color-destructive-fg-dark);
       --border: var(--color-border-dark);
@@ -299,8 +299,8 @@ body {
       --secondary-foreground: var(--color-secondary-fg-dark);
       --muted: var(--color-muted-dark);
       --muted-foreground: var(--color-muted-fg-dark);
-      --accent: var(--color-accent-dark);
-      --accent-foreground: var(--color-accent-fg-dark);
+      --accent: var(--color-brand-dark);
+      --accent-foreground: var(--color-bg-dark);
       --destructive: var(--color-destructive-dark);
       --destructive-foreground: var(--color-destructive-fg-dark);
       --border: var(--color-border-dark);

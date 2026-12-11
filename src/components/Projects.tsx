@@ -1,121 +1,138 @@
-import { ShieldCheck, Cpu, Network, Layers, ArrowUpRight, Github } from "lucide-react";
-import { portfolioData } from "@/data/portfolioData";
+import { portfolioData, type Project } from "../data/portfolioData";
 
-const pillarIcons = [Layers, Network, ShieldCheck, Cpu];
-
-const categoryLabels: Record<string, string> = {
+const categoryLabels: Record<Project["category"], string> = {
   produto: "Produto",
   negocio: "Negócio",
   lideranca: "Liderança",
   engenharia: "Engenharia",
 };
 
+const tagClassName =
+  "px-2 py-0.5 rounded text-[11px] font-mono bg-muted border border-border/40 text-foreground";
+
+const projectLinkClassName =
+  "rounded-sm text-sm font-mono text-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background";
+
+const FeaturedProjectCard = ({ project }: { project: Project }) => {
+  return (
+    <article className="space-y-5 rounded-2xl border border-border bg-card/40 p-6 sm:p-8">
+      {/* Reserved space for a future architecture diagram / screenshot */}
+      <div
+        aria-hidden="true"
+        className="aspect-video w-full rounded-xl border border-border/40 bg-muted"
+      />
+
+      <div className="space-y-2">
+        <span className="inline-flex items-center rounded-full border border-accent/20 bg-accent/10 px-3 py-1 text-xs font-medium text-accent">
+          Projeto principal
+        </span>
+        <h4 className="text-xl font-semibold tracking-tight text-foreground">
+          {project.title}
+        </h4>
+        <p className="text-sm text-muted-foreground">{project.subtitle}</p>
+      </div>
+
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        {project.description}
+      </p>
+
+      <div className="flex flex-wrap gap-2">
+        {project.tags.map((tag) => (
+          <span key={tag} className={tagClassName}>
+            {tag}
+          </span>
+        ))}
+      </div>
+
+      <div className="flex flex-wrap items-center gap-4">
+        {project.githubUrl && (
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={projectLinkClassName}
+          >
+            Código
+          </a>
+        )}
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={projectLinkClassName}
+          >
+            Documentação
+          </a>
+        )}
+      </div>
+    </article>
+  );
+};
+
+const StandardProjectCard = ({ project }: { project: Project }) => {
+  return (
+    <article className="space-y-4 rounded-xl border border-border bg-card/40 p-6">
+      <div className="space-y-2">
+        <span className="inline-flex items-center rounded-full border border-border/40 bg-muted px-2.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+          {categoryLabels[project.category]}
+        </span>
+        <h4 className="text-lg font-semibold tracking-tight text-foreground">
+          {project.title}
+        </h4>
+        <p className="text-sm text-muted-foreground">{project.subtitle}</p>
+      </div>
+
+      <p className="text-sm leading-relaxed text-muted-foreground">
+        {project.description}
+      </p>
+
+      <div className="flex flex-wrap gap-2">
+        {project.tags.map((tag) => (
+          <span key={tag} className={tagClassName}>
+            {tag}
+          </span>
+        ))}
+      </div>
+
+      {project.githubUrl && (
+        <div className="flex flex-wrap items-center">
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={projectLinkClassName}
+          >
+            Código
+          </a>
+        </div>
+      )}
+    </article>
+  );
+};
+
 export const Projects = () => {
   return (
-    <section id="projetos" className="py-14 border-t border-border/60">
-      <div className="space-y-6">
+    <section id="projetos" className="py-24">
+      <div className="space-y-8">
         <div>
-          <h2 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">
-            // 03. Trabalho & Engenharia
+          <h2 className="mb-2 text-xs font-mono uppercase tracking-wider text-muted-foreground">
+            // 03. Projetos
           </h2>
-          <h3 className="text-xl font-medium text-foreground tracking-tight">
-            Projetos & Engenharia
+          <h3 className="text-xl font-medium tracking-tight text-foreground">
+            Projetos
           </h3>
         </div>
 
-        {portfolioData.projects.map((project) => (
-          <article
-            key={project.id}
-            className="rounded-2xl bg-card/50 border border-border/80 p-6 sm:p-8 space-y-5"
-          >
-            <div className="space-y-2">
-              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-success/10 border border-success/20 text-success">
-                <span className="w-1.5 h-1.5 rounded-full bg-success" />
-                <span>
-                  {project.featured ? "Flagship Project" : categoryLabels[project.category]}
-                </span>
-              </div>
-              <h4 className="text-xl font-semibold text-foreground tracking-tight">
-                {project.title}
-              </h4>
-              <p className="text-sm text-foreground leading-relaxed">
-                {project.subtitle}
-              </p>
-            </div>
-
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              {project.description}
-            </p>
-
-            {project.pillars && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {project.pillars.map((pillar, index) => {
-                  const Icon = pillarIcons[index % pillarIcons.length];
-
-                  return (
-                    <div
-                      key={pillar.title}
-                      className="p-4 rounded-xl bg-card/60 border border-border/60 space-y-2"
-                    >
-                      <div className="flex items-center gap-2 text-foreground">
-                        <Icon className="w-4 h-4 text-muted-foreground" />
-                        <h5 className="text-xs font-semibold tracking-wide uppercase font-mono">
-                          {pillar.title}
-                        </h5>
-                      </div>
-                      <p className="text-xs text-muted-foreground leading-relaxed">
-                        {pillar.description}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-
-            <p className="text-xs text-foreground bg-success/10 border border-success/20 rounded-lg px-3 py-2 leading-relaxed">
-              {project.impact}
-            </p>
-
-            <div className="pt-2 border-t border-border/60 flex flex-wrap items-center gap-2">
-              <span className="text-xs text-muted-foreground font-mono mr-1">Stack:</span>
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-card/50 border border-border/50 text-foreground"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            {(project.githubUrl || project.liveUrl) && (
-              <div className="flex flex-wrap items-center gap-4">
-                {project.githubUrl && (
-                  <a
-                    href={project.githubUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    <Github className="w-3.5 h-3.5" />
-                    Código
-                  </a>
-                )}
-                {project.liveUrl && (
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-mono text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                    Documentação
-                  </a>
-                )}
-              </div>
-            )}
-          </article>
-        ))}
+        <div className="space-y-6">
+          {portfolioData.projects.map((project) =>
+            project.featured ? (
+              <FeaturedProjectCard key={project.id} project={project} />
+            ) : (
+              <StandardProjectCard key={project.id} project={project} />
+            ),
+          )}
+        </div>
       </div>
     </section>
   );

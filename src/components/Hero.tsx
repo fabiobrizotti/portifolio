@@ -1,43 +1,56 @@
-import React from "react";
-import { ArrowUpRight } from "lucide-react";
+import { portfolioData } from "@/data/portfolioData";
+
+const { name, availabilityStatus, social } = portfolioData.personal;
 
 export const Hero = () => {
   return (
-    <section className="pt-32 pb-16">
-      <div className="flex flex-col gap-6">
-        {/* Status Pill with subtle retro pixel accent */}
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-card/90 border border-border text-foreground w-fit">
-          <span className="w-1.5 h-1.5 rounded-[1px] bg-success animate-pulse" />
-          <span>Desenvolvedor Autônomo</span>
-          <span className="text-muted-foreground">•</span>
-          <span className="text-muted-foreground">Tietê - SP, Brasil</span>
-        </div>
+    <section className="pt-32 pb-24">
+      <div className="space-y-8">
+        <div className="space-y-5">
+          {/* Eyebrow */}
+          <p className="text-sm text-muted-foreground">
+            Desenvolvedor autônomo · Tietê, SP
+          </p>
 
-        {/* Main Title */}
-        <div className="space-y-3">
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-foreground">
-            Fabio Brizotti
+          {/* Main title */}
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-foreground">
+            {name}
           </h1>
-          <p className="text-lg sm:text-xl text-muted-foreground max-w-2xl leading-relaxed font-normal">
-            Sistemas web, automações e integrações de IA focados na operação real de empresas.
+
+          {/* Subtitle */}
+          <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl">
+            Desenvolvo sistemas backend, automações e aplicações com IA focadas
+            em problemas reais de operação.
           </p>
         </div>
 
-        {/* Quick CTA links */}
-        <div className="flex flex-wrap items-center gap-3 pt-2">
-          <a
-            href="#projetos"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium bg-card text-foreground hover:bg-muted transition-colors"
-          >
-            <span>Ver Anne IA</span>
-            <ArrowUpRight className="w-3.5 h-3.5" />
-          </a>
-          <a
-            href="#sobre"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-medium bg-card border border-border text-foreground hover:text-foreground hover:border-border transition-colors"
-          >
-            <span>Minha Trajetória</span>
-          </a>
+        {/* CTAs */}
+        <div>
+          <div className="flex flex-wrap items-center gap-3">
+            <a
+              href="#projetos"
+              className="bg-accent text-accent-foreground hover:bg-accent/90 rounded-lg px-5 py-2.5 text-sm font-medium"
+            >
+              Ver projetos
+            </a>
+            <a
+              href={social.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border border-border hover:bg-muted rounded-lg px-5 py-2.5 text-sm font-medium text-foreground"
+            >
+              GitHub
+            </a>
+          </div>
+
+          {/* Availability */}
+          <p className="mt-5 inline-flex items-center gap-2 text-xs text-muted-foreground">
+            <span
+              aria-hidden="true"
+              className="inline-block w-1.5 h-1.5 rounded-full bg-accent"
+            />
+            {availabilityStatus}
+          </p>
         </div>
       </div>
     </section>
