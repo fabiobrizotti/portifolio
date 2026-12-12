@@ -89,7 +89,7 @@ export const portfolioData: PortfolioData = {
       "Em 2025, fundei a B&B Doceria com a minha namorada e gerenciei o negócio por 9 meses. Na prática, me afundei no mercado de trabalho: controle de estoque, precificação, atendimento pelo WhatsApp. Foi onde aprendi a olhar cada lugar onde passo e identificar o que pode ser melhorado, não só no negócio próprio, mas em qualquer trabalho que eu tiver.",
     ],
     email: "contato@fabiobrizotti.com.br",
-    location: "Tietê, SP",
+    location: "Tietê/SP — Brasil",
     academic: {
       technical: "Técnico em Desenvolvimento de Sistemas",
       school: "ETEC Dr. Nelson Alves Vianna (Tietê - SP)",
@@ -171,7 +171,7 @@ export const portfolioData: PortfolioData = {
       title: "Anne IA — Plataforma de Automação Comercial no WhatsApp",
       subtitle: "Arquitetura auto-hospedada com n8n queue mode, RabbitMQ Quorum Queues, PostgreSQL/pgvector, LiteLLM gateway e painel administrativo vanilla",
       description: "Plataforma auto-hospedada que automatiza o atendimento comercial no WhatsApp, originada da dor operacional da B&B Doceria, onde o atendimento manual competia com a produção. A stack Docker auto-hospedada, isolada por Tailscale VPN, reúne cinco serviços centrais (Evolution API, n8n, RabbitMQ, Redis e PostgreSQL), com n8n em queue mode e worker dedicado, LiteLLM como gateway OpenAI-compatible e Dashboard vanilla (<30MB RAM). O RAG usa pgvector 3072-dim com índices HNSW, enquanto o isolamento multi-tenant por instance_id separa os dados de cada cliente.",
-      impact: "Setup idempotente em 1 comando · RabbitMQ Quorum Queues + DLX/DLQ + backpressure (60% RAM) · n8n queue mode com SAVE_ON_SUCCESS=none · RAG pgvector HNSW 3072-dim · LGPD: expurgo 90d conversas / 365d auditoria · CI: SAST/SCA/DAST + pentest dashboard · Custeio parcial por cliente (LiteLLM SpendLogs)",
+      impact: "Setup idempotente em 1 comando · RabbitMQ Quorum Queues + DLX/DLQ + backpressure (60% RAM) · n8n queue mode com SAVE_ON_SUCCESS=none · RAG pgvector HNSW 3072-dim · Conformidade LGPD por projeto: expurgo 90d conversas / 365d auditoria · CI: SAST/SCA/DAST + pentest dashboard · Custeio parcial por cliente (LiteLLM SpendLogs)",
       tags: [
         "Docker",
         "n8n",
@@ -211,8 +211,8 @@ export const portfolioData: PortfolioData = {
           description: "LiteLLM gateway + Langfuse OTel (llm_only), Dashboard com gráficos SVG client-side, leitura de SpendLogs via PgBouncer e fail-closed financeiro.",
         },
         {
-          title: "Conformidade LGPD Nativa",
-          description: "fn_lgpd_expurgo_retencao (90d/365d), anonimização com pgcrypto, auditoria statement-level, consentimentos no dashboard e minimização de dados.",
+          title: "Conformidade LGPD por Projeto",
+          description: "Função de expurgo/retenção (90d/365d), anonimização com pgcrypto, auditoria statement-level, consentimentos no dashboard e minimização de dados — implementados como controles técnicos, não como certificação automática.",
         },
       ],
       githubUrl: "https://github.com/fabiobrizotti/Anne-IA",
@@ -255,7 +255,7 @@ export const portfolioData: PortfolioData = {
         "Arquitetura de microsserviços Docker Compose integrando Evolution API, n8n queue mode (worker + Redis), RabbitMQ, PostgreSQL/pgvector, LiteLLM, Langfuse, ClickHouse, PgBouncer, Dashboard vanilla",
         "Pipeline RabbitMQ 4 estágios com Quorum Queues (Raft WAL), DLX/DLQ por estágio, x-delivery-limit (2-3), backpressure vm_memory_high_watermark 60%, overflow reject-publish 10k",
         "RAG semântico multi-tenant: pgvector VECTOR(3072) + HNSW cosseno + halfvec fallback, índices B-tree (instance_id, id DESC) + GIN pg_trgm, base_conhecimento isolada por instance_id",
-        "LGPD nativa: fn_lgpd_expurgo_retencao (90d conversas, 365d auditoria sobre criado_em), anonimização pgcrypto SHA-256, vw_clientes_mascarado, auditoria statement-level via triggers",
+        "Conformidade LGPD por projeto: fn_lgpd_expurgo_retencao (90d conversas, 365d auditoria sobre criado_em), anonimização pgcrypto SHA-256, vw_clientes_mascarado, auditoria statement-level via triggers — controles técnicos implementados, não certificação automática",
         "Observabilidade: LiteLLM gateway OpenAI-compatible + Langfuse v4 (ClickHouse + MinIO) preset langfuse_otel llm_only, Dashboard SVG client-side, SpendLogs via PgBouncer transaction mode",
         "CI/CD: SAST (CodeQL), SCA (pip-audit/npm audit), DAST (OWASP ZAP), pentest dashboard (tests/pentest_dashboard.sh), idempotência SQL (tests/test_init_sql.sh)",
         "Custeio por cliente parcial: Dashboard lê LiteLLM_SpendLogs; agente n8n chama OpenRouter direto (fora do gateway) — limitação documentada no TCC",
@@ -300,7 +300,7 @@ export const portfolioData: PortfolioData = {
     },
     {
       title: "Segurança e conformidade",
-      description: "Blindagem semântica contra ataques de Prompt Injection e descarte automatizado de dados para privacidade e conformidade com a LGPD.",
+      description: "Mitigação de Prompt Injection por projeto (system prompts, validação de ferramentas, handoff humano) e expurgo automatizado de dados para privacidade e conformidade com a LGPD — controles técnicos, não garantia absoluta.",
     },
     {
       title: "Execução com responsabilidade",

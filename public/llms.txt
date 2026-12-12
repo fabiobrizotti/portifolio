@@ -1,6 +1,6 @@
 # Fabio Brizotti
 
-> Portfólio de Fabio Brizotti, desenvolvedor autônomo focado em automações, inteligência artificial e sistemas web. Trabalha de Tietê/SP, Brasil, construindo atendimento inteligente, integrações e produtos digitais sob medida.
+> Portfólio de Fabio Brizotti, desenvolvedor autônomo focado em automações, inteligência artificial e sistemas web. Trabalha de Tietê/SP — Brasil, construindo atendimento inteligente, integrações e produtos digitais sob medida.
 
 Fabio Brizotti é desenvolvedor autônomo e engenheiro de software. Este site reúne o portfólio, notas de engenharia e estudos de caso sobre IA aplicada — em especial a Anne IA, um atendimento automatizado para WhatsApp que entende texto e áudio, consulta dados do negócio na fonte e faz handoff para humanos quando necessário.
 
