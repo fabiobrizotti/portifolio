@@ -25,12 +25,7 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 *.log
-*.cjs
-*.js
-!*.config.js
-!*.config.mjs
-!scripts/*.mjs
-!scripts/*.js
+scripts/debug/
 .claude/
 .claude
 .turbo
@@ -38,6 +33,7 @@ yarn-error.log*
 # directorys and files
 specs.md
 graphify-out/
+FAVICON_SETUP.md
 
 # local env files
 .env*.local
