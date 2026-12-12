@@ -25,6 +25,13 @@ export default function TermosPage() {
         por {legal.controller.name}. O objetivo é apresentar trabalhos, projetos e
         conteúdos técnicos. A navegação é livre e gratuita.
       </p>
+      <p>
+        <strong className="text-foreground">Acesso e uso deste site não criam
+        qualquer vínculo contratual, societário, de consumo, de mandato ou de
+        prestação de serviços</strong> entre o visitante e o controlador. Este é
+        um portfólio informativo; eventuais contratações dependem de proposta e
+        contrato separados, firmados entre as partes interessadas.
+      </p>
 
       <h2>2. Uso permitido e vedações</h2>
       <p>Você pode navegar, ler e compartilhar os links deste site. É vedado:</p>
@@ -46,6 +53,16 @@ export default function TermosPage() {
         Lei de Direitos Autorais (Lei nº 9.610/1998) e pertencem a{" "}
         {legal.controller.name} ou a seus respectivos titulares. Citações são
         bem-vindas desde que acompanhadas de atribuição e link para a fonte.
+      </p>
+      <p>
+        Marcas, nomes comerciais, logotipos e nomes de produtos de terceiros
+        citados neste site ou no blog (tais como WhatsApp, n8n, GitHub, LinkedIn,
+        Docker, RabbitMQ, PostgreSQL, Gemini, LiteLLM, Langfuse, Tailscale,
+        ClickHouse, pgvector, HNSW, Evolution API e outros) pertencem aos seus
+        respectivos titulares. A menção a tais marcas tem finalidade
+        exclusivamente descritiva e informativa, <strong>não indicando
+        afiliação, patrocínio, endosso ou parceria</strong> com os detentores
+        dessas marcas.
       </p>
 
       <h2>4. Links externos</h2>

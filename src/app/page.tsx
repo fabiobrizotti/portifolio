@@ -1,5 +1,4 @@
 import { Hero } from "@/components/Hero";
-import { About } from "@/components/About";
 import { Experience } from "@/components/Experience";
 import { Projects } from "@/components/Projects";
 import { Skills } from "@/components/Skills";
@@ -16,7 +15,6 @@ export default function Home() {
 
       <main id="conteudo" className="max-w-4xl mx-auto px-6 relative z-10 space-y-4">
         <Hero />
-        <About />
         <Experience />
         <Projects />
         <Skills />

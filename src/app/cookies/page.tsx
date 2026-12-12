@@ -35,9 +35,23 @@ export default function CookiesPage() {
         forma <em>cookieless</em>, ou seja, sem gravar cookies no seu dispositivo.
       </p>
       <p>
-        O único armazenamento local utilizado serve para lembrar que você já viu o
-        aviso de privacidade, evitando que ele reapareça a cada página. Esse dado
-        fica no seu navegador e pode ser apagado a qualquer momento.
+        Este site utiliza dois itens no armazenamento local (<code>localStorage</code>)
+        do seu navegador:
+      </p>
+      <ul>
+        <li>
+          <strong><code>consent-v1</code></strong> — registra que você visualizou
+          o aviso de privacidade, para não exibi-lo novamente a cada navegação.
+        </li>
+        <li>
+          <strong><code>color-scheme</code></strong> — guarda sua preferência de
+          tema (claro, escuro ou sistema), evitando que a escolha seja refeita a
+          cada visita.
+        </li>
+      </ul>
+      <p>
+        Esses dados ficam no seu navegador e podem ser apagados a qualquer momento
+        nas configurações do navegador ou limpando os dados do site.
       </p>
 
       <h2>3. Cookies de terceiros</h2>

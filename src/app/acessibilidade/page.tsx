@@ -39,11 +39,25 @@ export default function AcessibilidadePage() {
       </ul>
 
       <h2>3. Limitações conhecidas</h2>
-      <p>
-        Este site é mantido de forma independente e pode conter, pontualmente,
-        barreiras ainda não identificadas. Contribuições e relatos são bem-vindos
-        para correção.
-      </p>
+      <ul>
+        <li>
+          Elementos gráficos decorativos (SVGs pixel-art) no fluxo da Anne IA
+          (<code>/blog/anne-ia/workflow</code>) são ocultos de tecnologias
+          assistivas com <code>aria-hidden</code>, mas não possuem alternativa
+          textual descritiva por serem puramente ornamentais.
+        </li>
+        <li>
+          O destaque visual do passo ativo no fluxo é controlado por
+          <code>IntersectionObserver</code> (scroll), o que pode dificultar a
+          percepção do item em foco para usuários de navegação exclusivamente
+          por teclado sem suporte a rolagem programática.
+        </li>
+        <li>
+          Este site é mantido de forma independente e pode conter, pontualmente,
+          outras barreiras ainda não identificadas. Contribuições e relatos são
+          bem-vindos para correção.
+        </li>
+      </ul>
 
       <h2>4. Avaliação</h2>
       <p>

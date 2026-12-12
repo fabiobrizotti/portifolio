@@ -89,7 +89,7 @@ const faq = [
   },
   {
     q: "A Anne inventa informação de estoque ou preço?",
-    a: "Não. Ela consulta o dado na fonte antes de responder e monta o pedido com base no que está cadastrado. Quando a informação não existe, ela evita inventar e aciona o atendimento humano.",
+    a: "O sistema consulta o dado na fonte antes de responder e monta o pedido com base no que está cadastrado. Quando a informação não existe, a arquitetura evita gerar conteúdo não verificado e aciona o atendimento humano. Como todo sistema baseado em LLM, alucinações são um risco inerente mitigado — não eliminado — por projeto (RAG com citações, validação de ferramentas, handoff humano).",
   },
 ];
 
@@ -358,6 +358,16 @@ export default function AnneIaPost() {
           </Link>
         </section>
         </Rise>
+
+        {/* Disclaimer discreto */}
+        <p className="text-xs text-muted-foreground text-center max-w-3xl mx-auto">
+          Este artigo descreve um estudo de caso técnico de caráter informativo.
+          Não constitui oferta de serviço, garantia de resultado ou vínculo
+          contratual. Marcas citadas (WhatsApp, n8n, GitHub, LinkedIn, Docker,
+          RabbitMQ, PostgreSQL, Gemini, LiteLLM, Langfuse, Tailscale, ClickHouse,
+          pgvector, HNSW, Evolution API e outras) pertencem aos seus respectivos
+          titulares; não há afiliação, patrocínio ou endosso.
+        </p>
       </main>
       <Footer />
     </div>

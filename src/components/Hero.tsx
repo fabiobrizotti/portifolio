@@ -1,67 +1,61 @@
 import { portfolioData } from "@/data/portfolioData";
 import { DotMatrixCanvas } from "@/components/ui/dot-matrix-canvas";
 
-const { name, availabilityStatus, social } = portfolioData.personal;
+const { name, role, fullBio } = portfolioData.personal;
 
 export const Hero = () => {
   return (
-    <section className="pt-32 pb-24">
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        {/* Left column: text content */}
-        <div className="lg:col-span-7 text-left space-y-8">
-          <div className="space-y-5">
-            {/* Eyebrow */}
-            <p className="text-sm text-muted-foreground">
-              Desenvolvedor autônomo · Tietê, SP
-            </p>
+    <section className="pt-24 pb-16 lg:pt-32 lg:pb-24">
+      <div className="max-w-4xl mx-auto px-6">
+        <div className="flex flex-col lg:grid lg:grid-cols-[1fr_340px] lg:gap-12 lg:items-center gap-10">
+          {/* ── ESQUERDA: Sobre (desktop order-1, mobile order-2) ── */}
+          <div
+            id="sobre"
+            className="order-2 lg:order-1 w-full max-w-2xl space-y-6"
+          >
+            {/* Label de seção */}
+            <h2 className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+              // 01. SOBRE
+            </h2>
 
-            {/* Main title */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-semibold tracking-tight text-foreground">
-              {name}
-            </h1>
-
-            {/* Subtitle */}
-            <p className="text-lg sm:text-xl text-muted-foreground max-w-3xl">
-              Desenvolvo sistemas backend, automações e aplicações com IA focadas
-              em problemas reais de operação.
-            </p>
+            {/* Conteúdo editorial */}
+            <div className="space-y-5">
+              {fullBio.map((paragraph, index) => (
+                <p
+                  key={index}
+                  className="text-base text-muted-foreground leading-relaxed"
+                >
+                  {paragraph}
+                </p>
+              ))}
+            </div>
           </div>
 
-          {/* CTAs */}
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href="#projetos"
-              className="bg-accent text-accent-foreground hover:bg-accent/90 rounded-lg px-5 py-2.5 text-sm font-medium"
-            >
-              Ver projetos
-            </a>
-            <a
-              href={social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-border hover:bg-muted rounded-lg px-5 py-2.5 text-sm font-medium text-foreground"
-            >
-              GitHub
-            </a>
-          </div>
+          {/* ── DIREITA: Crachá (desktop order-2, mobile order-1) ── */}
+          <div className="order-1 lg:order-2 w-full mx-auto lg:ml-auto lg:mr-0">
+            <div className="border border-border bg-card rounded-sm overflow-hidden w-full max-w-[320px] sm:max-w-[340px]">
+              {/* Topo: DotMatrixCanvas com pequeno respiro de moldura */}
+              <div className="p-2 bg-card">
+                <div className="relative aspect-[4/5] overflow-hidden">
+                  <DotMatrixCanvas
+                    src="/images/profile.webp"
+                    alt="Retrato de Fábio Brizotti em estilo dot matrix"
+                    cellSize={6}
+                    gap={15}
+                    contrast={1.15}
+                    className="h-full w-full"
+                  />
+                </div>
+              </div>
 
-          {/* Availability */}
-          <p className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-            <span aria-hidden="true" className="inline-block w-1.5 h-1.5 rounded-full bg-accent" />
-            {availabilityStatus}
-          </p>
-        </div>
-
-        {/* Right column: dot matrix portrait */}
-        <div className="lg:col-span-5">
-          <div className="relative w-full max-w-[360px] lg:max-w-[420px] aspect-[4/5] mx-auto lg:ml-auto overflow-hidden rounded-xl">
-            <DotMatrixCanvas
-              src="/images/profile.webp"
-              alt="Retrato de Fábio Brizotti em estilo dot matrix"
-              cellSize={6}
-              gap={15}
-              contrast={1.15}
-            />
+              {/* Base: Faixa de identificação contrastada */}
+              <div className="bg-background border-t border-border px-4 py-5 text-center space-y-1">
+                <h1 className="text-2xl font-bold tracking-tight text-foreground">
+                  {name}
+                </h1>
+                <p className="text-sm text-muted-foreground">{role}</p>
+              </div>
+            </div>
           </div>
         </div>
       </div>
