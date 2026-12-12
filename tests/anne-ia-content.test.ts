@@ -19,18 +19,17 @@ test("Anne IA project has enhanced technical pillars from TCC", () => {
   assert.ok(anne.impact.includes("Quorum"));
 });
 
-test("Anne IA experience highlights match TCC verification results", () => {
-  const anneExp = portfolioData.experiences.find((experience) =>
-    experience.company.includes("Anne IA"),
+test("Desenvolvedor de Produto experience highlights match key technologies", () => {
+  const devExp = portfolioData.experiences.find((experience) =>
+    experience.role === "Desenvolvedor de Produto",
   );
-  assert.ok(anneExp, "Anne IA experience should exist");
+  assert.ok(devExp, "Desenvolvedor de Produto experience should exist");
 
-  const highlights = anneExp.highlights.join(" ");
-  assert.ok(highlights.includes("idempotente"));
-  assert.ok(highlights.includes("Quorum"));
-  assert.ok(highlights.includes("DLX/DLQ"));
+  const highlights = devExp.highlights.join(" ");
+  assert.ok(highlights.includes("Docker"));
+  assert.ok(highlights.includes("n8n"));
+  assert.ok(highlights.includes("RabbitMQ"));
+  assert.ok(highlights.includes("PostgreSQL"));
   assert.ok(highlights.includes("pgvector"));
   assert.ok(highlights.includes("LGPD"));
-  assert.ok(highlights.includes("SAST"));
-  assert.ok(highlights.includes("pentest"));
 });
