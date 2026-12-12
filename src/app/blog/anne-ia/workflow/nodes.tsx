@@ -35,7 +35,7 @@ const steps: Step[] = [
     id: "recepcao",
     title: "Recepção e organização do contato",
     icon: MessageSquare,
-    color: "text-emerald-400",
+    color: "text-success",
     badge: "Entrada de dados",
     text: [
       "A primeira parte cuida da recepção das mensagens. Quando uma pessoa envia um texto no aplicativo, a mensagem chega misturada com códigos internos do próprio sistema. O fluxo recebe esse contato e faz uma limpeza geral: organiza o número de telefone sem códigos extras, identifica o nome de quem chamou e verifica se quem digitou foi o cliente ou o próprio dono da empresa. Essa organização garante que a ficha daquele contato fique pronta e correta para as etapas seguintes.",
@@ -45,7 +45,7 @@ const steps: Step[] = [
     id: "ritmo",
     title: "Controle de ritmo e proteção",
     icon: ShieldAlert,
-    color: "text-amber-400",
+    color: "text-warning",
     badge: "Segurança",
     text: [
       "Depois dessa identificação, a mensagem passa por uma trava de segurança para manter o atendimento organizado.",
@@ -58,7 +58,7 @@ const steps: Step[] = [
     id: "pausa-humana",
     title: "Pausa para atendimento humano",
     icon: UserCheck,
-    color: "text-cyan-400",
+    color: "text-info",
     badge: "Atendimento manual",
     text: [
       "Essa etapa funciona como um botão de pausa automático quando um atendente de verdade assume a conversa no WhatsApp. Um erro muito comum no comércio acontece quando o próprio vendedor pega o celular da loja para conversar com o cliente, mas o robô não percebe e responde por cima, gerando confusão e passando uma impressão amadora.",
@@ -71,7 +71,7 @@ const steps: Step[] = [
     id: "triagem",
     title: "Separação de texto, imagem e áudio",
     icon: FileAudio,
-    color: "text-violet-400",
+    color: "text-violet",
     badge: "Triagem",
     text: [
       "No dia a dia do comércio, as pessoas entram em contato de formas bem diferentes: algumas digitam mensagens curtas, muitas preferem mandar áudio pela correria e outras apenas mandam fotos. Essa etapa funciona como uma central de triagem que identifica como o cliente escolheu se comunicar e prepara o recado antes de responder.",
@@ -86,7 +86,7 @@ const steps: Step[] = [
     id: "fila",
     title: "Fila organizada de mensagens",
     icon: Layers,
-    color: "text-zinc-200",
+    color: "text-foreground",
     badge: "Entrega garantida",
     text: [
       "Depois que a mensagem foi conferida e qualquer áudio virou texto, o sistema junta tudo em uma ficha organizada com a pergunta limpa, o nome do cliente e o número de contato dele.",
@@ -98,7 +98,7 @@ const steps: Step[] = [
     id: "junta-15s",
     title: "Junta as mensagens antes de responder",
     icon: Timer,
-    color: "text-emerald-400",
+    color: "text-success",
     badge: "Aguarda 15 s",
     text: [
       "O primeiro fluxo cuidava apenas da recepção e da triagem na porta de entrada. A partir daqui começa a orquestração da Anne, organizando a conversa antes de entregar o pedido para a inteligência artificial.",
@@ -113,7 +113,7 @@ const steps: Step[] = [
     id: "checagem-pos-espera",
     title: "Última checagem antes de responder",
     icon: Eye,
-    color: "text-amber-400",
+    color: "text-warning",
     badge: "Segurança",
     text: [
       "Logo após essa janela de espera, entra uma segunda checagem de segurança. Enquanto o sistema aguardava o cliente terminar de digitar, o dono da loja ou um funcionário pode ter visto a notificação e respondido a conversa diretamente pelo celular. Sem essa verificação extra, a Anne terminaria os 15 segundos de espera e mandaria uma resposta logo abaixo da fala do atendente, criando confusão na conversa.",
@@ -124,7 +124,7 @@ const steps: Step[] = [
     id: "identidade",
     title: "Assume a identidade da empresa",
     icon: Store,
-    color: "text-cyan-400",
+    color: "text-info",
     badge: "Contexto",
     text: [
       "Se ninguém da equipe interveio, o caminho segue livre para a preparação da resposta. É aqui que o sistema assume a identidade da empresa, carregando o nome da loja, o tom de voz da conversa, as regras de preço e o nome do cliente. Isso garante que a inteligência artificial responda como um funcionário treinado daquele negócio específico.",
@@ -134,7 +134,7 @@ const steps: Step[] = [
     id: "cerebro-ferramentas",
     title: "O cérebro e as ferramentas",
     icon: BrainCircuit,
-    color: "text-violet-400",
+    color: "text-violet",
     badge: "IA + ferramentas",
     text: [
       "Nesse ponto atua o cérebro da Anne e os recursos de apoio usados para conduzir o diálogo. O primeiro recurso prático é a memória, que acompanha o histórico recente para que o cliente não precise repetir informações a cada nova mensagem.",
@@ -146,7 +146,7 @@ const steps: Step[] = [
     id: "fila-saida",
     title: "Despacho e fila de saída",
     icon: Send,
-    color: "text-zinc-200",
+    color: "text-foreground",
     badge: "Envio seguro",
     text: [
       "Depois que a Anne formula a resposta, o texto não vai direto para a tela do aplicativo. Ele passa antes por uma etapa de despacho e organização de saída.",
@@ -158,7 +158,7 @@ const steps: Step[] = [
     id: "retirada-segura",
     title: "Retira o recado com segurança",
     icon: PackageCheck,
-    color: "text-emerald-400",
+    color: "text-success",
     badge: "Entrega garantida",
     text: [
       "Na terceira fase, o objetivo é cuidar da forma como o cliente recebe e enxerga a resposta na tela do celular. Em vez de despejar um bloco denso de texto de uma vez só, o fluxo organiza o conteúdo para fatiar as frases e simular o ritmo de uma pessoa de verdade conversando no WhatsApp.",
@@ -170,7 +170,7 @@ const steps: Step[] = [
     id: "fatia-visual",
     title: "Fatia a resposta para o celular",
     icon: Smartphone,
-    color: "text-cyan-400",
+    color: "text-info",
     badge: "Leitura fácil",
     text: [
       "Receber parágrafos longos no WhatsApp cansa quem está lendo e dificulta a visualização na tela pequena do aparelho. Por isso, essa etapa atua como uma edição visual focada em smartphones. O conteúdo é dividido em pequenas frases de uma ou duas linhas. Quando a resposta traz preços ou detalhes importantes de produtos, esses valores ficam em linhas isoladas para o cliente bater o olho e entender tudo sem esforço. Toda essa divisão mantém fidelidade ao sentido original da conversa, gerando uma sequência ordenada de frases curtas.",
@@ -180,7 +180,7 @@ const steps: Step[] = [
     id: "entrega-ritmada",
     title: "Entrega no ritmo humano",
     icon: MessageCircle,
-    color: "text-violet-400",
+    color: "text-violet",
     badge: "Anti-bloqueio",
     text: [
       "Com as frases preparadas, chega o momento da entrega no aplicativo. O sistema primeiro confirma a leitura da mensagem do cliente, ativando o sinal de mensagem lida. Logo depois, entra o cuidado com o ritmo. Robôs comuns costumam responder em frações de segundo, o que denuncia na hora o uso de automação mecânica e chama a atenção dos filtros do WhatsApp, elevando o risco de bloqueio da linha por disparo de spam.",
@@ -199,15 +199,15 @@ export function FlowTransition({
   return (
     <li className="relative flex gap-4 sm:gap-5 pb-8 list-none">
       <div className="relative z-10 flex flex-col items-center shrink-0 w-14">
-        <span className="flex items-center justify-center w-10 h-10 rounded-full bg-emerald-500/10 border border-emerald-500/30">
-          <ArrowDown aria-hidden className="w-4 h-4 text-emerald-400 animate-bounce" />
+        <span className="flex items-center justify-center w-10 h-10 rounded-full bg-success/10 border border-success/30">
+          <ArrowDown aria-hidden className="w-4 h-4 text-success animate-bounce" />
         </span>
       </div>
       <div className="flex-1 min-w-0">
         <Rise>
-          <div className="p-4 sm:p-5 rounded-xl bg-emerald-500/5 border border-emerald-500/20 space-y-2">
-            <p className="text-sm text-zinc-200 leading-relaxed">{line1}</p>
-            <p className="text-sm text-zinc-400 leading-relaxed">{line2}</p>
+          <div className="p-4 sm:p-5 rounded-xl bg-success/5 border border-success/20 space-y-2">
+            <p className="text-sm text-foreground leading-relaxed">{line1}</p>
+            <p className="text-sm text-muted-foreground leading-relaxed">{line2}</p>
           </div>
         </Rise>
       </div>
@@ -215,9 +215,14 @@ export function FlowTransition({
   );
 }
 
-// Foco por distância do node ativo: vizinho a 75%, resto a 45%.
-// ponytail: 3 níveis fixos; upgrade é interpolar contínuo via scrollY.
-const DIM_OPACITY = [1, 0.75, 0.45] as const;
+// Foco por distância do node ativo: vizinho em destaque parcial, resto atenuado.
+// Atenuação por cor/contraste — nunca por opacity no container, que derrubaria
+// o contraste de todo o texto filho.
+const DIM_TONE = [
+  "text-foreground",
+  "text-foreground/90",
+  "text-muted-foreground",
+] as const;
 
 function StepItem({
   s,
@@ -229,20 +234,19 @@ function StepItem({
   dim: 0 | 1 | 2;
 }) {
   const focused = dim === 0;
-  const opacity = DIM_OPACITY[dim];
 
   return (
     <li
       data-idx={i}
-      className="relative flex gap-4 sm:gap-5 pb-8 last:pb-0"
-      style={{ opacity, transition: "opacity 500ms ease" }}
+      data-dim={dim}
+      className={`relative flex gap-4 sm:gap-5 pb-8 last:pb-0 transition-colors duration-500 ${DIM_TONE[dim]}`}
     >
       {/* marcador numerado */}
       <div className="relative z-10 flex flex-col items-center shrink-0">
-        <span className="flex items-center justify-center w-14 h-14 rounded-2xl bg-zinc-950 border border-zinc-800/80">
+        <span className="flex items-center justify-center w-14 h-14 rounded-2xl bg-card border border-border/80">
           <s.icon className={`w-5 h-5 ${s.color}`} />
         </span>
-        <span className="mt-2 text-[10px] font-mono text-zinc-500">
+        <span className="mt-2 text-[10px] font-mono text-muted-foreground">
           {String(i + 1).padStart(2, "0")}
         </span>
       </div>
@@ -255,20 +259,24 @@ function StepItem({
           className="p-4 sm:p-5 rounded-xl border space-y-2.5"
           style={{
             transformOrigin: "top left",
-            backgroundColor: focused ? "transparent" : "rgba(9, 9, 11, 0.6)",
-            borderColor: focused ? "transparent" : "rgba(39, 39, 42, 0.6)",
+            backgroundColor: focused
+              ? "transparent"
+              : "color-mix(in srgb, var(--card) 60%, transparent)",
+            borderColor: focused
+              ? "transparent"
+              : "color-mix(in srgb, var(--border) 60%, transparent)",
             transition: "background-color 500ms ease, border-color 500ms ease",
           }}
         >
-          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono bg-zinc-800/50 border border-zinc-700/50 text-zinc-300">
+          <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-mono bg-card/50 border border-border/50 text-foreground">
             {s.badge}
           </span>
-          <h2 className="text-base font-medium text-white tracking-tight">
+          <h2 className="text-base font-medium text-foreground tracking-tight">
             {s.title}
           </h2>
           <div className="space-y-3">
             {s.text.map((p, j) => (
-              <p key={j} className="text-sm text-zinc-400 leading-relaxed">{p}</p>
+              <p key={j} className="text-sm text-muted-foreground leading-relaxed">{p}</p>
             ))}
           </div>
         </motion.div>
@@ -326,7 +334,7 @@ export function WorkflowNodes() {
       {/* conector vertical central */}
       <div
         aria-hidden
-        className="absolute left-[27px] top-4 bottom-4 w-px bg-gradient-to-b from-zinc-700 via-zinc-800 to-transparent"
+        className="absolute left-[27px] top-4 bottom-4 w-px bg-gradient-to-b from-muted via-muted to-transparent"
       />
       {steps.slice(0, CUT1).map((s) => {
         const i = next();

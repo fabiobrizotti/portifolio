@@ -1,83 +1,81 @@
-import React from "react";
-import { Briefcase } from "lucide-react";
-
-interface ExperienceItem {
-  period: string;
-  role: string;
-  company: string;
-  description: string;
-  tags: string[];
-}
-
-const experiences: ExperienceItem[] = [
-  {
-    period: "2026 — Presente",
-    role: "Aluno monitor",
-    company: "Programa BEEM",
-    description:
-      "Suporte técnico em laboratórios de informática e redes. Orientação a estudantes e professores no dia a dia de TI.",
-    tags: ["Suporte Técnico", "Redes", "Hardware & Labs", "Atendimento"],
-  },
-  {
-    period: "2025",
-    role: "Desenvolvedor autônomo & ex-fundador",
-    company: "B&B Doceria",
-    description:
-      "Gestão de operação e comércio durante 9 meses. Controle de estoque, precificação por markup e atendimento pelo WhatsApp. Essa vivência gerou os requisitos da Anne IA.",
-    tags: ["Gestão de Negócio", "Automações", "Operações", "Arquitetura de Soluções"],
-  },
-];
+import { portfolioData } from "../data/portfolioData";
+import { cn } from "../lib/utils";
 
 export const Experience = () => {
-  return (
-    <section id="experiencia" className="py-14 border-t border-zinc-800/60">
-      <div className="space-y-8">
-        <div>
-          <h2 className="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">
-            // 02. Carreira
-          </h2>
-          <h3 className="text-xl font-medium text-white tracking-tight">
-            Experiência
-          </h3>
-        </div>
+  const experiences = portfolioData.experiences;
 
-        <div className="space-y-4">
-          {experiences.map((exp, index) => (
-            <div
-              key={index}
-              className="p-6 rounded-xl bg-zinc-900/40 border border-zinc-800/80 transition-all hover:border-zinc-700/80"
+  return (
+    <section id="experiencia" className="py-24">
+      <h2 className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+        // 02. Experiência
+      </h2>
+
+      <div className="relative mt-12">
+        {/* Thin vertical timeline line */}
+        <span
+          aria-hidden="true"
+          className="absolute inset-y-0 left-0 w-px bg-border"
+        />
+
+        <ol className="space-y-10">
+          {experiences.map((experience, index) => (
+            <li
+              key={`${experience.company}-${experience.period}`}
+              className="relative pl-8"
             >
-              <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-2">
-                <div>
-                  <h4 className="text-base font-medium text-zinc-100">
-                    {exp.role}
-                  </h4>
-                  <p className="text-xs text-zinc-400 font-medium">
-                    {exp.company}
-                  </p>
-                </div>
-                <span className="text-xs font-mono text-zinc-400">
-                  {exp.period}
+              {/* Timeline marker — accent for the most recent entry */}
+              <span
+                aria-hidden="true"
+                className={cn(
+                  "absolute -left-[5.5px] top-1.5 h-3 w-3 rounded-full border",
+                  index === 0
+                    ? "border-accent bg-accent"
+                    : "border-border bg-background"
+                )}
+              />
+
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="text-base font-medium text-foreground">
+                  {experience.role}
+                </h3>
+                <span className="text-sm font-mono text-muted-foreground">
+                  {experience.period}
                 </span>
               </div>
 
-              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed mb-4">
-                {exp.description}
+              <p className="text-sm text-muted-foreground">
+                {experience.company}
               </p>
 
-              <div className="flex flex-wrap gap-1.5">
-                {exp.tags.map((tag, tagIndex) => (
-                  <span
-                    key={tagIndex}
-                    className="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-zinc-800/60 border border-zinc-700/40 text-zinc-300"
+              <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                {experience.description}
+              </p>
+
+              <ul className="mt-3 space-y-1.5">
+                {experience.highlights.map((highlight) => (
+                  <li
+                    key={highlight}
+                    className="flex gap-2 text-sm text-muted-foreground leading-relaxed"
                   >
-                    {tag}
+                    <span aria-hidden="true">&ndash;</span>
+                    <span>{highlight}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {experience.techStack.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded border border-border/40 bg-muted px-2 py-0.5 font-mono text-[11px] text-foreground"
+                  >
+                    {tech}
                   </span>
                 ))}
               </div>
-            </div>
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

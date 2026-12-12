@@ -6,36 +6,58 @@ const config: Config = {
     "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
     "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
   ],
-  darkMode: "class",
+  // Theme is driven by the `color-scheme` meta tag and CSS `light-dark()`.
+  darkMode: "media",
   theme: {
     extend: {
       colors: {
         background: {
-          DEFAULT: "#0C0D12",
-          subtle: "#12141C",
-          card: "#161824",
-          cardHover: "#1C1F2E",
+          DEFAULT: "color-mix(in srgb, var(--background) calc(<alpha-value> * 100%), transparent)",
         },
-        ubuntu: {
-          orange: "#E95420",
-          orangeLight: "#FF6B35",
-          orangeDark: "#C33C0D",
-          orangeSubtle: "rgba(233, 84, 32, 0.12)",
-          aubergine: "#77216F",
-          aubergineDark: "#2C001E",
-          aubergineLight: "#9B388D",
-          dark: "#0C0D12",
-          surface: "#161824",
-          surfaceHover: "#1D2030",
-          warmGrey: "#AEA79F",
-          muted: "#8C867F",
+        foreground: {
+          DEFAULT: "color-mix(in srgb, var(--foreground) calc(<alpha-value> * 100%), transparent)",
         },
-        border: {
-          DEFAULT: "rgba(255, 255, 255, 0.08)",
-          subtle: "rgba(255, 255, 255, 0.05)",
-          orange: "rgba(233, 84, 32, 0.35)",
-          aubergine: "rgba(119, 33, 111, 0.35)",
+        card: {
+          DEFAULT: "color-mix(in srgb, var(--card) calc(<alpha-value> * 100%), transparent)",
+          foreground: "color-mix(in srgb, var(--card-foreground) calc(<alpha-value> * 100%), transparent)",
         },
+        popover: {
+          DEFAULT: "color-mix(in srgb, var(--popover) calc(<alpha-value> * 100%), transparent)",
+          foreground: "color-mix(in srgb, var(--popover-foreground) calc(<alpha-value> * 100%), transparent)",
+        },
+        primary: {
+          DEFAULT: "color-mix(in srgb, var(--primary) calc(<alpha-value> * 100%), transparent)",
+          foreground: "color-mix(in srgb, var(--primary-foreground) calc(<alpha-value> * 100%), transparent)",
+        },
+        secondary: {
+          DEFAULT: "color-mix(in srgb, var(--secondary) calc(<alpha-value> * 100%), transparent)",
+          foreground: "color-mix(in srgb, var(--secondary-foreground) calc(<alpha-value> * 100%), transparent)",
+        },
+        muted: {
+          DEFAULT: "color-mix(in srgb, var(--muted) calc(<alpha-value> * 100%), transparent)",
+          foreground: "color-mix(in srgb, var(--muted-foreground) calc(<alpha-value> * 100%), transparent)",
+        },
+        accent: {
+          DEFAULT: "color-mix(in srgb, var(--accent) calc(<alpha-value> * 100%), transparent)",
+          foreground: "color-mix(in srgb, var(--accent-foreground) calc(<alpha-value> * 100%), transparent)",
+        },
+        destructive: {
+          DEFAULT: "color-mix(in srgb, var(--destructive) calc(<alpha-value> * 100%), transparent)",
+          foreground: "color-mix(in srgb, var(--destructive-foreground) calc(<alpha-value> * 100%), transparent)",
+        },
+        border: "color-mix(in srgb, var(--border) calc(<alpha-value> * 100%), transparent)",
+        input: "color-mix(in srgb, var(--input) calc(<alpha-value> * 100%), transparent)",
+        ring: "color-mix(in srgb, var(--ring) calc(<alpha-value> * 100%), transparent)",
+        success: "color-mix(in srgb, var(--success) calc(<alpha-value> * 100%), transparent)",
+        info: "color-mix(in srgb, var(--info) calc(<alpha-value> * 100%), transparent)",
+        warning: "color-mix(in srgb, var(--warning) calc(<alpha-value> * 100%), transparent)",
+        violet: "color-mix(in srgb, var(--violet) calc(<alpha-value> * 100%), transparent)",
+        brand: "color-mix(in srgb, var(--brand) calc(<alpha-value> * 100%), transparent)",
+        "code-background": "color-mix(in srgb, var(--code-background) calc(<alpha-value> * 100%), transparent)",
+        "code-foreground": "color-mix(in srgb, var(--code-foreground) calc(<alpha-value> * 100%), transparent)",
+        "media-surface": "color-mix(in srgb, var(--media-surface) calc(<alpha-value> * 100%), transparent)",
+        glass: "color-mix(in srgb, var(--glass) calc(<alpha-value> * 100%), transparent)",
+        "glass-hover": "color-mix(in srgb, var(--glass-hover) calc(<alpha-value> * 100%), transparent)",
       },
       fontFamily: {
         sans: [

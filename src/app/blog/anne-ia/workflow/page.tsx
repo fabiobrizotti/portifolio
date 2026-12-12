@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
-import { Navbar } from "@/components/Navbar";
 import { Rise } from "../motion";
 import { WorkflowNodes } from "./nodes";
+import { Footer } from "@/components/Footer";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AmbientLighting } from "@/components/AmbientLighting";
+import { SITE_URL } from "@/data/site";
 
-const baseUrl = "https://fabiobrizotti.vercel.app";
+const baseUrl = SITE_URL;
 const postUrl = `${baseUrl}/blog/anne-ia/workflow`;
 
 const stepNames = [
@@ -27,13 +29,6 @@ export const metadata = {
   title: "Como a Anne organiza seu WhatsApp | Fabio Brizotti",
   description:
     "Veja o passo a passo de como a Anne recebe, organiza e responde cada mensagem do seu WhatsApp — sem travar a loja nos momentos de pico.",
-  keywords: [
-    "atendimento automatizado",
-    "automação WhatsApp",
-    "organização de atendimento",
-    "Anne IA",
-    "Fabio Brizotti",
-  ],
   authors: [{ name: "Fabio Brizotti", url: baseUrl }],
   alternates: { canonical: postUrl },
   openGraph: {
@@ -47,12 +42,21 @@ export const metadata = {
     publishedTime: "2026-10-02T00:00:00-03:00",
     authors: ["Fabio Brizotti"],
     tags: ["WhatsApp", "automação", "atendimento"],
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Como a Anne organiza seu WhatsApp",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Como a Anne organiza seu WhatsApp",
     description:
       "Do primeiro oi até a resposta: o fluxo que mantém seu WhatsApp organizado mesmo nos dias de pico.",
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -66,8 +70,11 @@ const jsonLd = {
   name: "Como a Anne organiza seu WhatsApp",
   description:
     "Fluxo de atendimento automatizado no WhatsApp: recepção, proteção, pausa humana, triagem e fila.",
+  image: `${baseUrl}/opengraph-image`,
   inLanguage: "pt-BR",
   url: postUrl,
+  datePublished: "2026-10-02",
+  dateModified: "2026-10-02",
   step: stepNames.map((name, i) => ({
     "@type": "HowToStep",
     position: i + 1,
@@ -77,40 +84,41 @@ const jsonLd = {
 
 export default function WorkflowPage() {
   return (
-    <div className="min-h-screen bg-[#090a0f] text-zinc-100 relative overflow-hidden">
+    <div className="min-h-screen bg-background text-foreground relative overflow-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-zinc-800/10 blur-[120px] pointer-events-none rounded-full" />
+      <AmbientLighting />
 
-      <Navbar />
 
-      <main className="max-w-3xl mx-auto px-6 relative z-10 pt-32 pb-16 space-y-10">
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" /> /blog
-        </Link>
+      <main id="conteudo" className="max-w-3xl mx-auto px-6 relative z-10 pt-32 pb-16 space-y-10">
+        <Breadcrumbs
+          items={[
+            { label: "Início", href: "/" },
+            { label: "Blog", href: "/blog" },
+            { label: "Anne IA", href: "/blog/anne-ia" },
+            { label: "Fluxo de atendimento" },
+          ]}
+        />
 
         {/* Cabeçalho */}
         <div className="space-y-4">
           <Rise instant>
-            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-success/10 border border-success/20 text-success">
+              <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
               <span>Anne IA · Por dentro do fluxo</span>
             </div>
           </Rise>
           <Rise instant delay={0.08}>
-            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
               Como a Anne organiza seu WhatsApp
             </h1>
           </Rise>
           <Rise instant delay={0.16}>
-            <p className="text-lg text-zinc-400 leading-relaxed max-w-2xl">
+            <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
               O objetivo desse fluxo é resolver o gargalo que muitas empresas
               enfrentam no WhatsApp, onde clientes esperam muito tempo na fila
               para tirar dúvidas simples e repetitivas sobre preços, horários
@@ -126,17 +134,17 @@ export default function WorkflowPage() {
 
         {/* Fechamento */}
         <Rise>
-          <section className="rounded-2xl bg-zinc-900/50 border border-zinc-800/80 p-6 sm:p-8 space-y-3">
-            <h2 className="text-xs font-semibold tracking-wide uppercase font-mono text-zinc-200">
+          <section className="rounded-2xl bg-card/50 border border-border/80 p-6 sm:p-8 space-y-3">
+            <h2 className="text-xs font-semibold tracking-wide uppercase font-mono text-foreground">
               No fim das contas
             </h2>
-            <p className="text-sm text-zinc-300 leading-relaxed">
+            <p className="text-sm text-foreground leading-relaxed">
               Nenhuma mensagem se perde, ninguém espera demais e sua equipe só
               pega o que realmente precisa de gente. Quer ver a história
               completa?{" "}
               <Link
                 href="/blog/anne-ia"
-                className="text-emerald-400 hover:text-emerald-300 underline underline-offset-4"
+                className="text-success hover:text-success underline underline-offset-4"
               >
                 Volte ao artigo da Anne IA
               </Link>
@@ -145,6 +153,7 @@ export default function WorkflowPage() {
           </section>
         </Rise>
       </main>
+      <Footer />
     </div>
   );
 }

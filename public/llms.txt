@@ -1,0 +1,33 @@
+# Fabio Brizotti
+
+> Portfólio de Fabio Brizotti, desenvolvedor autônomo focado em automações, inteligência artificial e sistemas web. Trabalha de Tietê/SP, Brasil, construindo atendimento inteligente, integrações e produtos digitais sob medida.
+
+Fabio Brizotti é desenvolvedor autônomo e engenheiro de software. Este site reúne o portfólio, notas de engenharia e estudos de caso sobre IA aplicada — em especial a Anne IA, um atendimento automatizado para WhatsApp que entende texto e áudio, consulta dados do negócio na fonte e faz handoff para humanos quando necessário.
+
+## Páginas principais
+
+- [Início](https://fabiobrizotti.com.br): apresentação, projetos e formas de contato.
+- [Blog](https://fabiobrizotti.com.br/blog): notas de engenharia sobre IA, automação no WhatsApp, n8n e IA aplicada.
+
+## Artigos
+
+- [Anne IA: o fim do vácuo no WhatsApp](https://fabiobrizotti.com.br/blog/anne-ia): como a Anne IA atende no WhatsApp com inteligência artificial, entende texto e áudio, consulta estoque e preço na fonte e passa para humano quando precisa.
+- [Como a Anne organiza seu WhatsApp](https://fabiobrizotti.com.br/blog/anne-ia/workflow): passo a passo de como a Anne recebe, organiza e responde cada mensagem sem travar a loja nos picos.
+
+## Sobre o site
+
+- [Política de Privacidade](https://fabiobrizotti.com.br/privacidade)
+- [Termos de Uso](https://fabiobrizotti.com.br/termos)
+- [Política de Cookies](https://fabiobrizotti.com.br/cookies)
+- [Acessibilidade](https://fabiobrizotti.com.br/acessibilidade)
+
+## Contato
+
+- E-mail: [contato@fabiobrizotti.com.br](mailto:contato@fabiobrizotti.com.br)
+- GitHub: [github.com/fabiobrizotti](https://github.com/fabiobrizotti)
+- LinkedIn: [linkedin.com/in/fabiobrizotti](https://linkedin.com/in/fabiobrizotti)
+
+## Feed e indexação
+
+- [RSS do blog](https://fabiobrizotti.com.br/feed.xml)
+- [Sitemap](https://fabiobrizotti.com.br/sitemap.xml)

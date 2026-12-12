@@ -1,28 +1,18 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, MessageCircle, Settings2, Database, Users } from "lucide-react";
-import { Navbar } from "@/components/Navbar";
+import { ArrowRight, MessageCircle, Settings2, Database, Users } from "lucide-react";
 import { Rise } from "./motion";
+import { Footer } from "@/components/Footer";
+import { Breadcrumbs } from "@/components/Breadcrumbs";
+import { AmbientLighting } from "@/components/AmbientLighting";
+import { SITE_URL } from "@/data/site";
 
-const baseUrl = "https://fabiobrizotti.vercel.app";
+const baseUrl = SITE_URL;
 const postUrl = `${baseUrl}/blog/anne-ia`;
 
 export const metadata = {
   title: "Anne IA: o fim do vácuo no WhatsApp | Fabio Brizotti",
   description:
-    "Cinco minutos sem resposta custam a venda. Como a Anne IA atende no WhatsApp com inteligência artificial: entende texto e áudio, consulta estoque e preço na fonte, e passa para humano quando precisa. Automação com n8n e Evolution API.",
-  keywords: [
-    "inteligência artificial",
-    "IA no WhatsApp",
-    "atendimento automatizado",
-    "automação WhatsApp",
-    "chatbot WhatsApp",
-    "n8n",
-    "Evolution API",
-    "automação comercial",
-    "atendimento com IA",
-    "Anne IA",
-    "Fabio Brizotti",
-  ],
+    "Cinco minutos sem resposta custam a venda. Como a Anne IA atende no WhatsApp com IA, entende texto e áudio, consulta estoque e passa para humano quando precisa.",
   authors: [{ name: "Fabio Brizotti", url: baseUrl }],
   alternates: { canonical: postUrl },
   openGraph: {
@@ -36,12 +26,21 @@ export const metadata = {
     publishedTime: "2026-10-01T00:00:00-03:00",
     authors: ["Fabio Brizotti"],
     tags: ["inteligência artificial", "WhatsApp", "automação", "n8n"],
+    images: [
+      {
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        alt: "Anne IA: o fim do vácuo no WhatsApp",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Anne IA: o fim do vácuo no WhatsApp",
     description:
       "Atendimento inteligente no WhatsApp com IA: resposta imediata, tom da sua empresa, 24h por dia.",
+    images: ["/opengraph-image"],
   },
   robots: {
     index: true,
@@ -52,19 +51,64 @@ export const metadata = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
+  mainEntityOfPage: { "@type": "WebPage", "@id": postUrl },
   headline: "Anne IA: o fim do vácuo no WhatsApp",
   description:
     "Como a Anne IA atende no WhatsApp com inteligência artificial: entende texto e áudio, consulta estoque e preço na fonte, e passa para humano quando precisa.",
+  image: [`${baseUrl}/opengraph-image`],
   author: { "@type": "Person", name: "Fabio Brizotti", url: baseUrl },
+  publisher: {
+    "@type": "Person",
+    name: "Fabio Brizotti",
+    url: baseUrl,
+    logo: { "@type": "ImageObject", url: `${baseUrl}/opengraph-image` },
+  },
   datePublished: "2026-10-01",
+  dateModified: "2026-10-01",
   inLanguage: "pt-BR",
   url: postUrl,
   keywords: "inteligência artificial, WhatsApp, automação, n8n, atendimento automatizado",
 };
 
+const faq = [
+  {
+    q: "O que é a Anne IA?",
+    a: "A Anne IA é um atendimento automatizado para WhatsApp. Ela responde clientes com a inteligência artificial e o tom da sua empresa, entende texto e áudio, consulta estoque, preço e frete na fonte, e passa a conversa para um humano quando o caso exige.",
+  },
+  {
+    q: "Como a Anne responde no WhatsApp?",
+    a: "A pessoa escreve do jeito dela, sem menu de digite 1 ou 2. A Anne interpreta a mensagem, busca o dado atualizado antes de responder e devolve a resposta em blocos curtos, no ritmo de uma conversa humana.",
+  },
+  {
+    q: "A Anne substitui o atendimento humano?",
+    a: "Não. Ela cobre o primeiro atendimento e o repetitivo, e chama gente quando percebe um caso que precisa de pessoa, passando a conversa com contexto. O humano continua no controle dos assuntos que importam.",
+  },
+  {
+    q: "Que tipos de negócio usam a Anne?",
+    a: "Doceria, restaurante e varejo local que recebem pedido o dia todo, além de profissional liberal, prestador de serviço e operação B2B que precisa triar e responder mensagens repetidas com rapidez.",
+  },
+  {
+    q: "A Anne inventa informação de estoque ou preço?",
+    a: "Não. Ela consulta o dado na fonte antes de responder e monta o pedido com base no que está cadastrado. Quando a informação não existe, ela evita inventar e aciona o atendimento humano.",
+  },
+];
+
+const faqJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faq.map((item) => ({
+    "@type": "Question",
+    name: item.q,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.a,
+    },
+  })),
+};
+
 function SectionLabel({ children }: { children: string }) {
   return (
-    <h2 className="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">
+    <h2 className="text-xs font-mono uppercase tracking-wider text-muted-foreground mb-2">
       {children}
     </h2>
   );
@@ -72,40 +116,40 @@ function SectionLabel({ children }: { children: string }) {
 
 export default function AnneIaPost() {
   return (
-    <div className="min-h-screen bg-[#090a0f] text-zinc-100 relative overflow-hidden">
+    <div className="min-h-screen bg-background text-foreground relative overflow-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
           __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
         }}
       />
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-zinc-800/10 blur-[120px] pointer-events-none rounded-full" />
+      <AmbientLighting />
 
-      <Navbar />
 
-      <main className="max-w-4xl mx-auto px-6 relative z-10 pt-32 pb-16 space-y-12">
-        <Link
-          href="/blog"
-          className="inline-flex items-center gap-2 text-xs font-mono text-zinc-400 hover:text-white transition-colors"
-        >
-          <ArrowLeft className="w-3.5 h-3.5" /> /blog
-        </Link>
+      <main id="conteudo" className="max-w-4xl mx-auto px-6 relative z-10 pt-32 pb-16 space-y-12">
+        <Breadcrumbs
+          items={[
+            { label: "Início", href: "/" },
+            { label: "Blog", href: "/blog" },
+            { label: "Anne IA" },
+          ]}
+        />
 
         {/* Hero */}
         <div className="space-y-4">
           <Rise instant>
-            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-success/10 border border-success/20 text-success">
+              <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" />
               <span>Anne IA</span>
             </div>
           </Rise>
           <Rise instant delay={0.08}>
-            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-white">
+            <h1 className="text-3xl sm:text-4xl font-semibold tracking-tight text-foreground">
               Anne IA: o fim do vácuo no WhatsApp
             </h1>
           </Rise>
           <Rise instant delay={0.16}>
-            <p className="text-lg text-zinc-400 leading-relaxed max-w-2xl">
+            <p className="text-lg text-muted-foreground leading-relaxed max-w-2xl">
               Cinco minutos sem resposta e o cliente já abriu o concorrente. A
               Anne responde na hora, com o tom da sua empresa, e segura a venda
               até o fim.
@@ -116,7 +160,7 @@ export default function AnneIaPost() {
               {["WhatsApp", "n8n", "Evolution API", "Atendimento"].map((t) => (
                 <span
                   key={t}
-                  className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-zinc-800/50 border border-zinc-700/50 text-zinc-300"
+                  className="px-2.5 py-1 rounded-md text-[11px] font-mono bg-card/50 border border-border/50 text-foreground"
                 >
                   {t}
                 </span>
@@ -130,11 +174,11 @@ export default function AnneIaPost() {
         <section className="space-y-4">
           <div>
             <SectionLabel>{"// O problema"}</SectionLabel>
-            <h3 className="text-xl font-medium text-white tracking-tight">
+            <h3 className="text-xl font-medium text-foreground tracking-tight">
               Cinco minutos de silêncio custam a venda
             </h3>
           </div>
-          <div className="space-y-3 text-sm text-zinc-300 leading-relaxed">
+          <div className="space-y-3 text-sm text-foreground leading-relaxed">
             <p>
               Quem toca operação sabe como é. Você está embalando pedido,
               conferindo estoque, atendendo no balcão. Cinco minutos passam
@@ -161,7 +205,7 @@ export default function AnneIaPost() {
         <section className="space-y-4">
           <div>
             <SectionLabel>{"// Como funciona"}</SectionLabel>
-            <h3 className="text-xl font-medium text-white tracking-tight">
+            <h3 className="text-xl font-medium text-foreground tracking-tight">
               O que ela faz
             </h3>
           </div>
@@ -169,38 +213,38 @@ export default function AnneIaPost() {
             {[
               {
                 icon: MessageCircle,
-                color: "text-emerald-400",
+                color: "text-success",
                 t: "Conversa de verdade",
                 d: "Sem menu de digite 1 ou 2. A pessoa escreve do jeito dela, manda áudio se quiser, e a Anne responde no mesmo ritmo.",
               },
               {
                 icon: Settings2,
-                color: "text-amber-400",
+                color: "text-warning",
                 t: "Tom da casa",
                 d: "Formal, direto ou mais acolhedor. Preço, regra de negócio e limite de atuação entram como parâmetro. Ela fala do jeito que o negócio pede.",
               },
               {
                 icon: Database,
-                color: "text-cyan-400",
+                color: "text-info",
                 t: "Consulta na fonte",
                 d: "Estoque, frete, forma de pagamento. Ela checa o dado atualizado antes de responder e monta pedido complexo sem inventar.",
               },
               {
                 icon: Users,
-                color: "text-zinc-200",
+                color: "text-foreground",
                 t: "Chama gente quando precisa",
                 d: "Tem hora que é caso para humano. Ela percebe e passa a conversa com contexto, em vez de enrolar o cliente.",
               },
             ].map((c) => (
               <div
                 key={c.t}
-                className="p-4 rounded-xl bg-zinc-950/60 border border-zinc-800/60 space-y-2"
+                className="p-4 rounded-xl bg-card/60 border border-border/60 space-y-2"
               >
                 <c.icon className={`w-4 h-4 ${c.color}`} />
-                <h4 className="text-xs font-semibold tracking-wide uppercase font-mono text-zinc-200">
+                <h4 className="text-xs font-semibold tracking-wide uppercase font-mono text-foreground">
                   {c.t}
                 </h4>
-                <p className="text-xs text-zinc-400 leading-relaxed">{c.d}</p>
+                <p className="text-xs text-muted-foreground leading-relaxed">{c.d}</p>
               </div>
             ))}
           </div>
@@ -212,11 +256,11 @@ export default function AnneIaPost() {
         <section className="space-y-4">
           <div>
             <SectionLabel>{"// Além do delivery"}</SectionLabel>
-            <h3 className="text-xl font-medium text-white tracking-tight">
+            <h3 className="text-xl font-medium text-foreground tracking-tight">
               WhatsApp como canal principal
             </h3>
           </div>
-          <div className="space-y-3 text-sm text-zinc-300 leading-relaxed">
+          <div className="space-y-3 text-sm text-foreground leading-relaxed">
             <p>
               Funciona para doceria, restaurante e varejo local que recebe
               pedido o dia todo. Mas o uso não para aí.
@@ -243,11 +287,11 @@ export default function AnneIaPost() {
         <section className="space-y-4">
           <div>
             <SectionLabel>{"// Detalhe"}</SectionLabel>
-            <h3 className="text-xl font-medium text-white tracking-tight">
+            <h3 className="text-xl font-medium text-foreground tracking-tight">
               Para não parecer robô
             </h3>
           </div>
-          <div className="space-y-3 text-sm text-zinc-300 leading-relaxed">
+          <div className="space-y-3 text-sm text-foreground leading-relaxed">
             <p>
               Resposta longa chega quebrada em blocos curtos, que cabem na tela
               do celular. O status de digitando aparece antes da resposta, como
@@ -260,11 +304,11 @@ export default function AnneIaPost() {
 
         {/* Fechamento */}
         <Rise>
-        <section className="rounded-2xl bg-zinc-900/50 border border-zinc-800/80 p-6 sm:p-8 space-y-3">
-          <h3 className="text-xs font-semibold tracking-wide uppercase font-mono text-zinc-200">
+        <section className="rounded-2xl bg-card/50 border border-border/80 p-6 sm:p-8 space-y-3">
+          <h3 className="text-xs font-semibold tracking-wide uppercase font-mono text-foreground">
             Fechamento
           </h3>
-          <p className="text-sm text-zinc-300 leading-relaxed">
+          <p className="text-sm text-foreground leading-relaxed">
             A conta é simples. Sem espera, menos venda perdida. Com resposta
             imediata, o cliente fica. A Anne fica no WhatsApp 24 horas por dia,
             respondendo com os dados do seu negócio e passando para a equipe
@@ -273,25 +317,49 @@ export default function AnneIaPost() {
         </section>
         </Rise>
 
+        {/* FAQ */}
+        <Rise>
+        <section className="space-y-4" aria-labelledby="faq-title">
+          <h2 id="faq-title" className="text-xl font-medium text-foreground tracking-tight">
+            Perguntas frequentes
+          </h2>
+          <dl className="space-y-4">
+            {faq.map((item) => (
+              <div key={item.q} className="rounded-xl bg-card/50 border border-border/60 p-4">
+                <dt className="font-medium text-foreground">{item.q}</dt>
+                <dd className="mt-2 text-sm text-foreground leading-relaxed">{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+          <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+              __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c"),
+            }}
+          />
+        </section>
+        </Rise>
+
         {/* CTA fluxo */}
         <Rise>
-        <section className="rounded-2xl border border-emerald-500/20 bg-emerald-500/5 p-6 sm:p-8 space-y-3">
-          <h3 className="text-xl font-medium text-white tracking-tight">
+        <section className="rounded-2xl border border-success/20 bg-success/5 p-6 sm:p-8 space-y-3">
+          <h3 className="text-xl font-medium text-foreground tracking-tight">
             Quer ver como funciona por dentro?
           </h3>
-          <p className="text-sm text-zinc-300 leading-relaxed">
+          <p className="text-sm text-foreground leading-relaxed">
             Da mensagem que chega até a resposta na hora: o passo a passo
             visual do atendimento da Anne.
           </p>
           <Link
             href="/blog/anne-ia/workflow"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-emerald-500 text-zinc-950 hover:bg-emerald-400 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium bg-success text-foreground hover:bg-success transition-colors"
           >
             Ver o fluxo de atendimento <ArrowRight className="w-4 h-4" />
           </Link>
         </section>
         </Rise>
       </main>
+      <Footer />
     </div>
   );
 }
