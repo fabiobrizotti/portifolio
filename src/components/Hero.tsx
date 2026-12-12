@@ -1,5 +1,6 @@
 import { portfolioData } from "@/data/portfolioData";
 import { DotMatrixCanvas } from "@/components/ui/dot-matrix-canvas";
+import { ScrambleText } from "@/components/ui/scramble-text";
 
 const { name, role, fullBio } = portfolioData.personal;
 
@@ -15,7 +16,7 @@ export const Hero = () => {
           >
             {/* Label de seção */}
             <h2 className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-              // 01. SOBRE
+              <ScrambleText>// 01. SOBRE</ScrambleText>
             </h2>
 
             {/* Conteúdo editorial */}
@@ -25,7 +26,15 @@ export const Hero = () => {
                   key={index}
                   className="text-base text-muted-foreground leading-relaxed"
                 >
-                  {paragraph}
+                  <ScrambleText
+                    multiline
+                    speed={0.5}
+                    step={4}
+                    scramble={4}
+                    seed={2}
+                  >
+                    {paragraph}
+                  </ScrambleText>
                 </p>
               ))}
             </div>
@@ -51,9 +60,9 @@ export const Hero = () => {
               {/* Base: Faixa de identificação contrastada */}
               <div className="bg-background border-t border-border px-4 py-5 text-center space-y-1">
                 <h1 className="text-2xl font-bold tracking-tight text-foreground">
-                  {name}
+                  <ScrambleText>{name}</ScrambleText>
                 </h1>
-                <p className="text-sm text-muted-foreground">{role}</p>
+                <p className="text-sm text-muted-foreground"><ScrambleText>{role}</ScrambleText></p>
               </div>
             </div>
           </div>
