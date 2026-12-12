@@ -12,7 +12,7 @@ test("Anne IA project has enhanced technical pillars from TCC", () => {
   assert.ok(pillarTitles.includes("Mensageria Assíncrona Industrial"));
   assert.ok(pillarTitles.includes("RAG com pgvector e Isolamento Multi-Tenant"));
   assert.ok(pillarTitles.includes("Observabilidade e Custeio por Cliente"));
-  assert.ok(pillarTitles.includes("Conformidade LGPD Nativa"));
+  assert.ok(pillarTitles.includes("Conformidade LGPD por Projeto"));
 
   assert.ok(anne.impact.includes("idempotente"));
   assert.ok(anne.impact.includes("backpressure"));

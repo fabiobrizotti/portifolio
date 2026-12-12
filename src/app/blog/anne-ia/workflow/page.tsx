@@ -152,6 +152,16 @@ export default function WorkflowPage() {
             </p>
           </section>
         </Rise>
+
+        {/* Disclaimer discreto */}
+        <p className="text-xs text-muted-foreground text-center max-w-3xl mx-auto">
+          Esta página descreve um estudo de caso técnico de caráter informativo.
+          Não constitui oferta de serviço, garantia de resultado ou vínculo
+          contratual. Marcas citadas (WhatsApp, n8n, GitHub, LinkedIn, Docker,
+          RabbitMQ, PostgreSQL, Gemini, LiteLLM, Langfuse, Tailscale, ClickHouse,
+          pgvector, HNSW, Evolution API e outras) pertencem aos seus respectivos
+          titulares; não há afiliação, patrocínio ou endosso.
+        </p>
       </main>
       <Footer />
     </div>

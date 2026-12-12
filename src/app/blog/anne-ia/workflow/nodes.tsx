@@ -228,10 +228,12 @@ function StepItem({
   s,
   i,
   dim,
+  reduced,
 }: {
   s: Step;
   i: number;
   dim: 0 | 1 | 2;
+  reduced: boolean;
 }) {
   const focused = dim === 0;
 
@@ -253,9 +255,13 @@ function StepItem({
       <div className="flex-1 min-w-0">
       <Rise delay={0.05 * (i % 5)}>
         <motion.div
-          whileHover={{ y: -2 }}
-          animate={{ scale: focused ? 1.04 : 1 }}
-          transition={{ duration: 0.2, ease: "easeOut" }}
+          {...(!reduced
+            ? {
+                whileHover: { y: -2 },
+                animate: { scale: focused ? 1.04 : 1 },
+                transition: { duration: 0.2, ease: "easeOut" },
+              }
+            : {})}
           className="p-4 sm:p-5 rounded-xl border space-y-2.5"
           style={{
             transformOrigin: "top left",
@@ -338,12 +344,12 @@ export function WorkflowNodes() {
       />
       {steps.slice(0, CUT1).map((s) => {
         const i = next();
-        return <StepItem key={s.id} s={s} i={i} dim={calcDim(activeIndex, i, !!reduced)} />;
+        return <StepItem key={s.id} s={s} i={i} dim={calcDim(activeIndex, i, !!reduced)} reduced={!!reduced} />;
       })}
       <FlowTransition />
       {steps.slice(CUT1, CUT2).map((s) => {
         const i = next();
-        return <StepItem key={s.id} s={s} i={i} dim={calcDim(activeIndex, i, !!reduced)} />;
+        return <StepItem key={s.id} s={s} i={i} dim={calcDim(activeIndex, i, !!reduced)} reduced={!!reduced} />;
       })}
       <FlowTransition
         line1="E a resposta, como chega no celular do cliente?"
@@ -351,7 +357,7 @@ export function WorkflowNodes() {
       />
       {steps.slice(CUT2).map((s) => {
         const i = next();
-        return <StepItem key={s.id} s={s} i={i} dim={calcDim(activeIndex, i, !!reduced)} />;
+        return <StepItem key={s.id} s={s} i={i} dim={calcDim(activeIndex, i, !!reduced)} reduced={!!reduced} />;
       })}
     </ol>
   );
