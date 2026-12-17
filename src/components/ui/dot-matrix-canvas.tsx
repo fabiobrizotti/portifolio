@@ -20,6 +20,19 @@ const DENSITY_EXPONENT = 0.85;
 const MIN_VISIBLE_RADIUS = 0.2;
 /** Default theme luminance threshold for light/dark detection */
 const LIGHT_THEME_THRESHOLD = 0.5;
+/**
+ * Noise-cut threshold for the light theme. Sampled pixels above this
+ * luminance are treated as background and emit no dot, removing residual
+ * speckles on light backgrounds.
+ */
+const LUMINANCE_THRESHOLD = 0.88;
+/** Gamma exponent applied in the light theme to open midtones. */
+const GAMMA_LIGHT = 1.25;
+/** Cap device pixel ratio so retina screens don't over-size the canvas. */
+const MAX_DPR = 2;
+/** Offscreen sampling resolution for the luminance matrix (small, fixed). */
+const SAMPLE_COLS = 60;
+const SAMPLE_ROWS = 80;
 
 function parseRgbLuminance(rgbString: string): number {
   const match = rgbString.match(/rgb\((\d+),\s*(\d+),\s*(\d+)\)/);
@@ -65,6 +78,35 @@ function drawImageCover(
   ctx.drawImage(img, offsetX, offsetY, drawWidth, drawHeight);
 }
 
+/**
+ * Amostra a luminância da imagem uma única vez em uma offscreen pequena e
+ * retorna um Float32Array com um valor de luminância por célula.
+ * Reusado em resize e troca de tema — nenhuma nova chamada a getImageData.
+ */
+function sampleLuminanceMatrix(
+  img: HTMLImageElement,
+  cols: number,
+  rows: number
+): Float32Array {
+  const offscreen = document.createElement("canvas");
+  offscreen.width = cols;
+  offscreen.height = rows;
+  const offscreenCtx = offscreen.getContext("2d", { alpha: false });
+  if (!offscreenCtx) return new Float32Array(cols * rows);
+
+  drawImageCover(offscreenCtx, img, cols, rows);
+  const data = offscreenCtx.getImageData(0, 0, cols, rows).data;
+  const matrix = new Float32Array(cols * rows);
+  for (let i = 0; i < cols * rows; i++) {
+    const base = i * 4;
+    const r = data[base];
+    const g = data[base + 1];
+    const b = data[base + 2];
+    matrix[i] = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  }
+  return matrix;
+}
+
 export function DotMatrixCanvas({
   src,
   alt,
@@ -81,8 +123,13 @@ export function DotMatrixCanvas({
   const mutationObserverRef = useRef<MutationObserver | null>(null);
   const mediaQueryRef = useRef<MediaQueryList | null>(null);
   const layoutTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const intersectionObserverRef = useRef<IntersectionObserver | null>(null);
+  const renderTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isRenderingRef = useRef(false);
   const pendingRenderRef = useRef(false);
+  const luminanceMatrixRef = useRef<Float32Array | null>(null);
+  const sampledColsRef = useRef<number>(0);
+  const sampledRowsRef = useRef<number>(0);
 
   const doRender = useCallback(async () => {
     const canvas = canvasRef.current;
@@ -100,7 +147,7 @@ export function DotMatrixCanvas({
         return;
       }
 
-      const dpr = window.devicePixelRatio || 1;
+      const dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
       const canvasWidth = Math.round(rect.width * dpr);
       const canvasHeight = Math.round(rect.height * dpr);
 
@@ -121,24 +168,31 @@ export function DotMatrixCanvas({
       const paperLuminance = parseRgbLuminance(paper);
       const isLightTheme = paperLuminance > LIGHT_THEME_THRESHOLD;
 
-      const cols = Math.max(1, Math.round(rect.width / cellSize), 1);
-      const rows = Math.max(1, Math.round(rect.height / cellSize), 1);
+      const cols = Math.max(1, Math.round(rect.width / cellSize));
+      const rows = Math.max(1, Math.round(rect.height / cellSize));
 
       if (!imageRef.current) {
         imageRef.current = await loadImage(src);
       }
       const img = imageRef.current;
 
-      const offscreen = document.createElement("canvas");
-      offscreen.width = cols;
-      offscreen.height = rows;
-      const offscreenCtx = offscreen.getContext("2d", { alpha: false });
-      if (!offscreenCtx) return;
+      // Amostra a matriz de luminância uma única vez após o load da imagem.
+      // Resize e troca de tema reusam essa matriz — nenhuma nova getImageData.
+      const needsResample =
+        !luminanceMatrixRef.current ||
+        sampledColsRef.current !== cols ||
+        sampledRowsRef.current !== rows;
 
-      drawImageCover(offscreenCtx, img, cols, rows);
-
-      const imageData = offscreenCtx.getImageData(0, 0, cols, rows);
-      const data = imageData.data;
+      if (needsResample) {
+        luminanceMatrixRef.current = sampleLuminanceMatrix(img, cols, rows);
+        sampledColsRef.current = cols;
+        sampledRowsRef.current = rows;
+      }
+      const matrix = luminanceMatrixRef.current;
+      if (!matrix) {
+        isRenderingRef.current = false;
+        return;
+      }
 
       ctx.clearRect(0, 0, rect.width, rect.height);
 
@@ -150,17 +204,17 @@ export function DotMatrixCanvas({
 
       for (let row = 0; row < rows; row++) {
         for (let col = 0; col < cols; col++) {
-          const index = (row * cols + col) * 4;
-          const r = data[index];
-          const g = data[index + 1];
-          const b = data[index + 2];
-
-          const lum = (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+          const index = row * cols + col;
+          const lum = matrix[index];
           const adjusted = Math.min(1, Math.max(0, (lum - MIDPOINT) * contrast + MIDPOINT));
 
           let density: number;
           if (isLightTheme) {
-            density = 1 - adjusted;
+            // Halftone de impressão: sombras = pontos maiores, altas luzes = sumem.
+            const gammaAdjusted = Math.pow(adjusted, GAMMA_LIGHT);
+            density = 1 - gammaAdjusted;
+            // Corte de ruído: fundo claro (acima do threshold) não gera ponto.
+            if (lum > LUMINANCE_THRESHOLD) density = 0;
           } else {
             density = adjusted;
           }
@@ -189,28 +243,52 @@ export function DotMatrixCanvas({
     }
   }, [src, cellSize, gap, contrast]);
 
-  useEffect(() => {
-    const scheduleRender = () => {
-      if (animationRef.current) {
-        cancelAnimationFrame(animationRef.current);
-      }
-      animationRef.current = requestAnimationFrame(doRender);
-    };
+  const scheduleRender = useCallback(() => {
+    if (animationRef.current) {
+      cancelAnimationFrame(animationRef.current);
+    }
+    animationRef.current = requestAnimationFrame(doRender);
+  }, [doRender]);
 
+  // Debounced resize render: evita thrashing em resize contínuo.
+  const debouncedResizeRender = useCallback(() => {
+    if (renderTimeoutRef.current) {
+      clearTimeout(renderTimeoutRef.current);
+    }
+    renderTimeoutRef.current = setTimeout(() => {
+      scheduleRender();
+    }, 150);
+  }, [scheduleRender]);
+
+  useEffect(() => {
     setMounted(true);
     scheduleRender();
 
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    const handleResize = () => {
-      scheduleRender();
-    };
+    // IntersectionObserver: pausa o trabalho quando fora do viewport.
+    intersectionObserverRef.current = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (!entry.isIntersecting) {
+          if (animationRef.current) {
+            cancelAnimationFrame(animationRef.current);
+          }
+        } else {
+          scheduleRender();
+        }
+      },
+      { threshold: 0 }
+    );
+    intersectionObserverRef.current.observe(canvas);
 
-    resizeObserverRef.current = new ResizeObserver(handleResize);
+    // ResizeObserver no pai do canvas (layout inicial e mudanças de tamanho).
+    resizeObserverRef.current = new ResizeObserver(debouncedResizeRender);
     resizeObserverRef.current.observe(canvas.parentElement!);
 
-    // Fallback: force render after layout settles (parent CSS size may not trigger ResizeObserver on initial layout)
+    // Fallback: render após o layout se estabilizar (pai pode não disparar ResizeObserver inicialmente).
     layoutTimeoutRef.current = setTimeout(() => {
       const rect = canvas.getBoundingClientRect();
       if (rect.width > 0 && rect.height > 0) {
@@ -219,10 +297,12 @@ export function DotMatrixCanvas({
     }, 100);
 
     const handleThemeChange = () => {
+      // Invalida a matriz amostrada para que as novas cores de tema sejam lidas.
+      luminanceMatrixRef.current = null;
       scheduleRender();
     };
 
-    // Observe meta[name="color-scheme"] content attribute
+    // Observa a meta[name="color-scheme"] (autoridade do tema).
     const meta = document.querySelector('meta[name="color-scheme"]');
     if (meta) {
       mutationObserverRef.current = new MutationObserver((mutations) => {
@@ -236,7 +316,7 @@ export function DotMatrixCanvas({
       mutationObserverRef.current.observe(meta, { attributes: true, attributeFilter: ["content"] });
     }
 
-    // Observe document.documentElement style.colorScheme change (set by theme-toggle.tsx line 35)
+    // Observa document.documentElement (style.colorScheme definido por theme-toggle.tsx).
     const htmlObserver = new MutationObserver((mutations) => {
       for (const mutation of mutations) {
         if (mutation.type === "attributes" && (mutation.attributeName === "style" || mutation.attributeName === "class")) {
@@ -260,19 +340,27 @@ export function DotMatrixCanvas({
       if (mutationObserverRef.current) {
         mutationObserverRef.current.disconnect();
       }
-      htmlObserver.disconnect();
+      if (htmlObserver) {
+        htmlObserver.disconnect();
+      }
+      if (intersectionObserverRef.current) {
+        intersectionObserverRef.current.disconnect();
+      }
       if (mediaQueryRef.current) {
         mediaQueryRef.current.removeEventListener("change", handleThemeChange);
       }
       if (layoutTimeoutRef.current) {
         clearTimeout(layoutTimeoutRef.current);
       }
+      if (renderTimeoutRef.current) {
+        clearTimeout(renderTimeoutRef.current);
+      }
       if (imageRef.current) {
         imageRef.current.onload = null;
         imageRef.current.onerror = null;
       }
     };
-  }, [src, cellSize, gap, contrast, doRender]);
+  }, [src, cellSize, gap, contrast, doRender, scheduleRender, debouncedResizeRender]);
 
   if (!mounted) {
     return (

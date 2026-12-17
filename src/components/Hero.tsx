@@ -16,25 +16,14 @@ export const Hero = () => {
           >
             {/* Label de seção */}
             <h2 className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-              <ScrambleText>// 01. SOBRE</ScrambleText>
+              // 01. SOBRE
             </h2>
 
             {/* Conteúdo editorial */}
             <div className="space-y-5">
               {fullBio.map((paragraph, index) => (
-                <p
-                  key={index}
-                  className="text-base text-muted-foreground leading-relaxed"
-                >
-                  <ScrambleText
-                    multiline
-                    speed={0.5}
-                    step={4}
-                    scramble={4}
-                    seed={2}
-                  >
-                    {paragraph}
-                  </ScrambleText>
+                <p key={index} className="text-base text-muted-foreground leading-relaxed">
+                  {paragraph}
                 </p>
               ))}
             </div>
@@ -47,7 +36,7 @@ export const Hero = () => {
               <div className="p-2 bg-card">
                 <div className="relative aspect-[4/5] overflow-hidden">
                   <DotMatrixCanvas
-                    src="/images/profile.webp"
+                    src="/images/profile-dotmatrix.webp"
                     alt="Retrato de Fábio Brizotti em estilo dot matrix"
                     cellSize={6}
                     gap={15}
@@ -60,9 +49,9 @@ export const Hero = () => {
               {/* Base: Faixa de identificação contrastada */}
               <div className="bg-background border-t border-border px-4 py-5 text-center space-y-1">
                 <h1 className="text-2xl font-bold tracking-tight text-foreground">
-                  <ScrambleText>{name}</ScrambleText>
+                  <ScrambleText playOnMount>{name}</ScrambleText>
                 </h1>
-                <p className="text-sm text-muted-foreground"><ScrambleText>{role}</ScrambleText></p>
+                <p className="text-sm text-muted-foreground"><ScrambleText playOnMount>{role}</ScrambleText></p>
               </div>
             </div>
           </div>

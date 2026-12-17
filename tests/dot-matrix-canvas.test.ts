@@ -76,3 +76,34 @@ test("DotMatrixCanvas accessibility attributes present", () => {
   assert.match(source, /role="img"/);
   assert.match(source, /aria-label=\{alt\}/);
 });
+
+test("DotMatrixCanvas inverts luminance polarity for the light theme", () => {
+  // Light theme: density = 1 - adjusted (print halftone: shadows = big dots).
+  assert.match(source, /isLightTheme/);
+  assert.match(source, /density = 1 -/);
+  // Dark theme keeps original polarity: density = adjusted.
+  assert.match(source, /} else \{\s*density = adjusted;/);
+});
+
+test("DotMatrixCanvas applies a noise-cut threshold in the light theme", () => {
+  // Pixels above the threshold (light background) emit no dot.
+  assert.match(source, /LUMINANCE_THRESHOLD/);
+  assert.match(source, /lum > LUMINANCE_THRESHOLD/);
+  assert.match(source, /density = 0;/);
+});
+
+test("DotMatrixCanvas applies a separate gamma curve for the light theme", () => {
+  assert.match(source, /GAMMA_LIGHT/);
+  assert.match(source, /Math\.pow\(adjusted, GAMMA_LIGHT\)/);
+});
+
+test("DotMatrixCanvas caps device pixel ratio at MAX_DPR", () => {
+  assert.match(source, /MAX_DPR/);
+  assert.match(source, /Math\.min\(window\.devicePixelRatio/);
+});
+
+test("DotMatrixCanvas caches the luminance matrix and avoids repeated getImageData", () => {
+  assert.match(source, /sampleLuminanceMatrix/);
+  assert.match(source, /luminanceMatrixRef/);
+  assert.match(source, /Float32Array/);
+});

@@ -21,46 +21,59 @@ interface ScrambleTextProps {
 }
 
 const DEFAULT_OPTIONS = {
-  speed: 0.45,
+  speed: 0.15,
   tick: 1,
   step: 1,
   chance: 1,
   scramble: 6,
   seed: 2,
-  range: Object.assign([65, 125], { 0: 65, 1: 125 }) as { 0: number; 1: number } & number[],
+  // A-Z apenas (65-90): exclui "_" (95) e glyphs de largura discrepante,
+  // evitando layout shift durante o scramble de títulos curtos.
+  range: [65, 90] as { 0: number; 1: number } & number[],
 };
 
 function ScrambleTextAnimated({
   text,
   className = "",
   multiline = false,
+  speed = DEFAULT_OPTIONS.speed,
+  tick = DEFAULT_OPTIONS.tick,
+  step = DEFAULT_OPTIONS.step,
+  chance = DEFAULT_OPTIONS.chance,
+  scramble = DEFAULT_OPTIONS.scramble,
+  seed = DEFAULT_OPTIONS.seed,
+  range = DEFAULT_OPTIONS.range,
   onAnimationStart,
   onAnimationEnd,
 }: {
   text: string;
   className?: string;
   multiline?: boolean;
+  speed?: number;
+  tick?: number;
+  step?: number;
+  chance?: number;
+  scramble?: number;
+  seed?: number;
+  range?: { 0: number; 1: number } & number[];
   onAnimationStart?: () => void;
   onAnimationEnd?: () => void;
 }) {
-  const { ref, replay } = useScramble({
+  const { ref } = useScramble({
     text,
     playOnMount: false,
-    speed: DEFAULT_OPTIONS.speed,
-    tick: DEFAULT_OPTIONS.tick,
-    step: DEFAULT_OPTIONS.step,
-    chance: DEFAULT_OPTIONS.chance,
-    scramble: DEFAULT_OPTIONS.scramble,
-    seed: DEFAULT_OPTIONS.seed,
-    range: DEFAULT_OPTIONS.range,
+    speed,
+    tick,
+    step,
+    chance,
+    scramble,
+    seed,
+    range,
     onAnimationStart,
     onAnimationEnd,
   });
 
   const prefersReducedMotion = useRef(false);
-  const cooldownRef = useRef<number>(Date.now());
-  const replayRef = useRef(replay);
-  replayRef.current = replay;
 
   useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -82,34 +95,6 @@ function ScrambleTextAnimated({
     onAnimationEnd?.();
   }, [onAnimationEnd]);
 
-  const handleTabReturn = useCallback(() => {
-    const now = Date.now();
-    if (now - cooldownRef.current > 2000) {
-      cooldownRef.current = now;
-      replayRef.current();
-    }
-  }, []);
-
-  useEffect(() => {
-    let rafId: number;
-    rafId = requestAnimationFrame(() => {
-      replayRef.current();
-      cooldownRef.current = Date.now();
-    });
-    return () => cancelAnimationFrame(rafId);
-  }, []);
-
-  useEffect(() => {
-    const handleVisibilityChange = () => {
-      if (document.visibilityState === "visible") {
-        handleTabReturn();
-      }
-    };
-
-    document.addEventListener("visibilitychange", handleVisibilityChange);
-    return () => document.removeEventListener("visibilitychange", handleVisibilityChange);
-  }, [handleTabReturn]);
-
   if (prefersReducedMotion.current) {
     return (
       <span ref={ref} className={className}>
@@ -129,7 +114,7 @@ function ScrambleTextAnimated({
       <span className={cloneClass} aria-hidden="true">
         {text}
       </span>
-      <span ref={ref} className={`${className} ${animatedClass}`} />
+      <span ref={ref} className={`${className} ${animatedClass}`}>{text}</span>
     </span>
   );
 }
@@ -153,11 +138,12 @@ export function ScrambleText({
   const animatedRef = useRef<HTMLSpanElement>(null);
   const hasAnimatedRef = useRef(false);
 
+  // Dispara a animação exatamente uma vez no mount, somente quando playOnMount
+  // for true. Nunca reinicia ao rolar, trocar tema ou voltar da aba.
   useEffect(() => {
-    if (playOnMount && !hasAnimatedRef.current) {
-      hasAnimatedRef.current = true;
-      animatedRef.current?.querySelector("span")?.dispatchEvent(new Event("animationstart"));
-    }
+    if (!playOnMount || hasAnimatedRef.current) return;
+    hasAnimatedRef.current = true;
+    animatedRef.current?.querySelector("span")?.dispatchEvent(new Event("animationstart"));
   }, [playOnMount]);
 
   return (
@@ -165,6 +151,13 @@ export function ScrambleText({
       <ScrambleTextAnimated
         text={children}
         multiline={multiline}
+        speed={speed}
+        tick={tick}
+        step={step}
+        chance={chance}
+        scramble={scramble}
+        seed={seed}
+        range={range}
         onAnimationStart={onAnimationStart}
         onAnimationEnd={onAnimationEnd}
       />
