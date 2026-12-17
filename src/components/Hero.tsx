@@ -16,7 +16,7 @@ export const Hero = () => {
           >
             {/* Label de seção */}
             <h2 className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
-              // 01. SOBRE
+              <ScrambleText>// 01. SOBRE</ScrambleText>
             </h2>
 
             {/* Conteúdo editorial */}
