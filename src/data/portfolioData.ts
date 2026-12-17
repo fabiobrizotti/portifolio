@@ -235,16 +235,17 @@ export const portfolioData: PortfolioData = {
 
   experiences: [
     {
-      role: "Auxiliar de Almoxarifado",
+      role: "Jovem Aprendiz — Almoxarifado e Controle de Materiais",
       company: "Grupo Zanchetta",
-      period: "Out/2026 – presente",
-      description: "Atuo no almoxarifado, com foco no controle de materiais, logística interna e suporte à manutenção industrial.",
+      period: "Out/2026 – momento",
+      description: "Atuo no almoxarifado do Grupo Zanchetta operando o ERP Sankhya no controle e rastreabilidade de peças e materiais de alto valor agregado (ativos que podem ultrapassar R$ 1 milhão por unidade). Minha rotina envolve a contagem precisa dos itens, o atendimento interno às demandas da operação e a organização contínua tanto do estoque físico quanto da base no sistema, garantindo que os registros no software reflitam a realidade. Além da execução diária, proponho ideias e melhorias de processo voltadas à eficiência do setor e à confiabilidade das informações.",
       highlights: [
-        "Controle de entrada, saída e inventário de materiais e EPIs no almoxarifado.",
-        "Apoio logístico à manutenção industrial.",
-        "Organização de documentação.",
+        "Opero o ERP Sankhya no controle e rastreabilidade de peças e materiais de alto valor agregado (ativos acima de R$ 1 milhão por unidade).",
+        "Realizo contagem precisa dos itens e confiro estoque físico contra a base do sistema.",
+        "Atendo demandas internas da operação e organizo o estoque físico e digital de forma contínua.",
+        "Proponho ideias e melhorias de processo para eficiência do setor e confiabilidade das informações.",
       ],
-      techStack: ["Almoxarifado", "Logística Interna", "Controle de Materiais", "EPIs"],
+      techStack: ["Sankhya", "ERP", "Controle de Materiais", "Rastreabilidade de Ativos", "Gestão de Estoque"],
     },
     {
       role: "Desenvolvedor de Produto",
@@ -265,15 +266,16 @@ export const portfolioData: PortfolioData = {
     },
     {
       role: "Aluno Monitor (Programa BEEM)",
-      company: "EE Plínio Rodrigues de Morais",
+      company: "Secretaria da Educação do Estado de São Paulo",
       period: "Mar/2026 – Out/2026",
-      description: "Suporte na gestão de infraestrutura de TI, laboratórios de informática e orientação a alunos e professores em projetos de desenvolvimento.",
+      description: "Atuei como Aluno Monitor no programa estadual BEEM (Secretaria da Educação de São Paulo), ministrando aulas de apoio e acompanhamento individual para estudantes com defasagem em matemática. O trabalho envolvia diagnosticar as principais dificuldades de cada aluno, explicar conceitos complexos de forma acessível e estruturar a resolução lógica de problemas para recuperar o desempenho escolar e fortalecer a base dos estudantes para avaliações e vestibulares. Também apoiei o uso prático de ferramentas de tecnologia em sala de aula.",
       highlights: [
-        "Manutenção corretiva e preventiva de computadores e periféricos dos laboratórios escolares.",
-        "Apoio na instalação e configuração de ambientes de desenvolvimento (VS Code, Docker, Node.js, Git).",
-        "Suporte em redes locais e resolução de chamados de software e hardware.",
+        "Ministrei aulas de apoio e acompanhamento individual a estudantes com defasagem em matemática pelo programa BEEM.",
+        "Diagnostiquei as principais dificuldades de cada aluno e expliquei conceitos complexos de forma acessível.",
+        "Estruturei a resolução lógica de problemas para recuperar o desempenho escolar.",
+        "Apoiei o uso prático de ferramentas de tecnologia em sala de aula.",
       ],
-      techStack: ["Hardware", "Redes de Computadores", "Linux", "Windows", "Suporte ao Usuário"],
+      techStack: ["Matemática", "Suporte ao Estudante", "Tecnologia Educacional", "Diagnóstico de Aprendizagem"],
     },
     {
       role: "Fundador e Gestor de Operações",

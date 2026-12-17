@@ -33,3 +33,40 @@ test("Desenvolvedor de Produto experience highlights match key technologies", ()
   assert.ok(highlights.includes("pgvector"));
   assert.ok(highlights.includes("LGPD"));
 });
+
+test("Grupo Zanchetta Jovem Aprendiz experience is present with ERP Sankhya details", () => {
+  const exp = portfolioData.experiences.find(
+    (experience) => experience.company === "Grupo Zanchetta",
+  );
+  assert.ok(exp, "Grupo Zanchetta experience should exist");
+  assert.strictEqual(
+    exp.role,
+    "Jovem Aprendiz — Almoxarifado e Controle de Materiais",
+  );
+  assert.strictEqual(exp.period, "Out/2026 – momento");
+  assert.ok(exp.description.includes("Sankhya"));
+  assert.ok(exp.description.includes("R$ 1 milhão"));
+  const highlights = exp.highlights.join(" ");
+  assert.ok(highlights.includes("Sankhya"));
+  assert.ok(highlights.includes("R$ 1 milhão"));
+  assert.ok(exp.techStack.includes("Sankhya"));
+  assert.ok(exp.techStack.includes("ERP"));
+  assert.ok(exp.techStack.includes("Rastreabilidade de Ativos"));
+});
+
+test("Aluno Monitor BEEM experience is present with Secretaria da Educação details", () => {
+  const exp = portfolioData.experiences.find(
+    (experience) =>
+      experience.company === "Secretaria da Educação do Estado de São Paulo",
+  );
+  assert.ok(exp, "Aluno Monitor BEEM experience should exist");
+  assert.strictEqual(exp.role, "Aluno Monitor (Programa BEEM)");
+  assert.strictEqual(exp.period, "Mar/2026 – Out/2026");
+  assert.ok(exp.description.includes("BEEM"));
+  assert.ok(exp.description.includes("matemática"));
+  const highlights = exp.highlights.join(" ");
+  assert.ok(highlights.includes("matemática"));
+  assert.ok(highlights.includes("BEEM"));
+  assert.ok(exp.techStack.includes("Matemática"));
+  assert.ok(exp.techStack.includes("Tecnologia Educacional"));
+});

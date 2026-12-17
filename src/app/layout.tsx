@@ -116,6 +116,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning className={cn(geist.variable, "font-sans")}>
       <head>
+        <meta name="color-scheme" content="light dark" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
